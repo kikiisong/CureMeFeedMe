@@ -1,0 +1,37 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Player : MonoBehaviour
+{
+    public Transform Face;
+
+    private float speed = 8;
+    
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        Vector3 ms = Input.mousePosition;
+        ms = Camera.main.ScreenToWorldPoint(ms);//获取鼠标相对位置
+                                                //对象的位置
+        Vector3 pos = this.transform.position;
+        float angle; //计算鼠标位置与对象位置之间的角度
+        Vector2 targetDir = ms - pos;
+        angle = Vector2.Angle(targetDir, Vector3.up);
+        if (ms.x > pos.x)
+        {
+            angle = -angle;
+        }
+        Face.transform.eulerAngles = new Vector3(0, 0, angle);
+
+        var h = Input.GetAxis("Horizontal");
+        var v = Input.GetAxis("Vertical");
+        this.transform.Translate(new Vector3(h, v, 0) * speed * Time.deltaTime);
+    }
+}
