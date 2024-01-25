@@ -7,6 +7,9 @@ public class Player : MonoBehaviour
     public Transform Face;
 
     private float speed = 8;
+
+    //for hitting
+    public float hitspeed = 3.0f;
     
     // Start is called before the first frame update
     void Start()
@@ -33,5 +36,30 @@ public class Player : MonoBehaviour
         var h = Input.GetAxis("Horizontal");
         var v = Input.GetAxis("Vertical");
         this.transform.Translate(new Vector3(h, v, 0) * speed * Time.deltaTime);
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if(collision.collider.gameObject.GetComponent<FoodObject>() != null)
+        {
+            Debug.Log("player collided with food");
+            //can hit it
+        }
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.collider.gameObject.GetComponent<FoodObject>() != null)
+        {
+            Debug.Log("player no longer colliding with food");
+            //can't hit it anymore
+        }
+        
+    }
+
+    //trigger on mouse down & if colliding with food
+    public void HitFood()
+    {
+
     }
 }
