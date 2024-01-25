@@ -4,12 +4,15 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-    public Transform Face;
+    public Animator PlayerAnimator;
+    public Transform Weapon;
+    public Animator WeaponAnimator;
 
     private float speed = 8;
 
     //for hitting
     public float hitspeed = 3.0f;
+
     
     // Start is called before the first frame update
     void Start()
@@ -31,11 +34,25 @@ public class Player : MonoBehaviour
         {
             angle = -angle;
         }
-        Face.transform.eulerAngles = new Vector3(0, 0, angle);
+        Weapon.transform.eulerAngles = new Vector3(0, 0, angle);
+
+        if (Input.GetMouseButtonDown(0))
+        {
+            WeaponAnimator.Play("hit");
+        }
 
         var h = Input.GetAxis("Horizontal");
         var v = Input.GetAxis("Vertical");
         this.transform.Translate(new Vector3(h, v, 0) * speed * Time.deltaTime);
+
+        if(h == 0 && v == 0)
+        {
+            PlayerAnimator.Play("idle");
+        }
+        else
+        {
+            PlayerAnimator.Play("run");
+        }
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
