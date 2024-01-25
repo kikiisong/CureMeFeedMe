@@ -41,6 +41,7 @@ public class Player : MonoBehaviour
             WeaponAnimator.Play("hit");
         }
 
+
         var h = Input.GetAxis("Horizontal");
         var v = Input.GetAxis("Vertical");
         this.transform.Translate(new Vector3(h, v, 0) * speed * Time.deltaTime);
@@ -71,7 +72,19 @@ public class Player : MonoBehaviour
             Debug.Log("player no longer colliding with food");
             //can't hit it anymore
         }
-        
+
+
+        var a = GetComponent<CapsuleCollider2D>();
+    }
+
+    public void TriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.GetComponent<FoodObject>() != null)
+        {
+            Debug.Log("player no longer colliding with food");
+            //can't hit it anymore
+        }
+
     }
 
     //trigger on mouse down & if colliding with food
