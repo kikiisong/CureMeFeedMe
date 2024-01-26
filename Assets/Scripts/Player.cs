@@ -11,8 +11,8 @@ public class Player : MonoBehaviour
     private float speed = 8;
 
     //for hitting
-    public float hitspeed = 3.0f;
-
+    public GameObject targetObject;
+    public Vector2 hitDir;
     
     // Start is called before the first frame update
     void Start()
@@ -29,6 +29,7 @@ public class Player : MonoBehaviour
         Vector3 pos = this.transform.position;
         float angle; //计算鼠标位置与对象位置之间的角度
         Vector2 targetDir = ms - pos;
+        hitDir = targetDir.normalized;
         angle = Vector2.Angle(targetDir, Vector3.up);
         if (ms.x > pos.x)
         {
@@ -39,6 +40,11 @@ public class Player : MonoBehaviour
         if (Input.GetMouseButtonDown(0))
         {
             WeaponAnimator.Play("hit");
+            if(targetObject != null)
+            {
+                targetObject.GetComponent<FoodObject>().isHitted = true;
+                targetObject.GetComponent<FoodObject>().movingDir = hitDir;
+            }
         }
 
 
@@ -56,40 +62,26 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if(collision.collider.gameObject.GetComponent<FoodObject>() != null)
-        {
-            Debug.Log("player collided with food");
-            //can hit it
-        }
-    }
 
-    private void OnCollisionExit2D(Collision2D collision)
+    private void OnTriggerExit2D(Collider2D collision)
     {
-        if (collision.collider.gameObject.GetComponent<FoodObject>() != null)
+        if (collision.gameObject.GetComponent<FoodObject>() != null)
         {
             Debug.Log("player no longer colliding with food");
             //can't hit it anymore
+            targetObject = null;
         }
-
-
-        var a = GetComponent<CapsuleCollider2D>();
     }
 
     public void TriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.GetComponent<FoodObject>() != null)
         {
-            Debug.Log("player no longer colliding with food");
+            Debug.Log("player collides with food");
             //can't hit it anymore
+            targetObject = collision.gameObject;
         }
 
     }
 
-    //trigger on mouse down & if colliding with food
-    public void HitFood()
-    {
-
-    }
 }

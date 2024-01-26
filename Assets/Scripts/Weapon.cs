@@ -17,5 +17,7 @@ public class Weapon : MonoBehaviour
         {
             player.TriggerEnter2D(collision);
         }
+
+        Debug.Log("player collided with food");
     }
 }
