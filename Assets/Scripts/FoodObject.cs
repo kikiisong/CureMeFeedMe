@@ -42,7 +42,9 @@ public class FoodObject : MonoBehaviour
             if(Math.Abs(transform.position.x) > 20 || Math.Abs(transform.position.y) > 10)
             {
                 Destroy(gameObject);
-            }else
+                GameController.Instance.DestroyFood(foodType);
+            }
+            else
             {
                 transform.position += new Vector3(movingDir.x, movingDir.y, 0) * hitspeed * Time.deltaTime;
             }

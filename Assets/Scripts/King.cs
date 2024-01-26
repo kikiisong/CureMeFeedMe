@@ -18,13 +18,16 @@ public class King : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.collider.gameObject.GetComponent<FoodObject>() != null)
+        var foodObj = collision.collider.gameObject.GetComponent<FoodObject>();
+        if (foodObj != null)
         {
             Debug.Log("king collided with food");
             //food disappears
             Destroy(collision.collider.gameObject);
             //score or king reacts
 
+            
+            GameController.Instance.DestroyFood(foodObj.foodType);
         }
     }
 }
