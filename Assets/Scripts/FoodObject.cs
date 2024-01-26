@@ -30,7 +30,7 @@ public class FoodObject : MonoBehaviour
             {
                 transform.position += new Vector3(movingDir.x, movingDir.y, 0) * hitspeed * Time.deltaTime;
             }
-            foodAnimator.Play("chef_rotate");
+            if(foodAnimator != null) foodAnimator.Play("chef_rotate");
         }
         else
         {
