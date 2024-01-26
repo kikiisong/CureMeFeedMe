@@ -63,12 +63,12 @@ public class Player : MonoBehaviour
     }
 
 
-    private void OnTriggerExit2D(Collider2D collision)
+    public void TriggerExit2D(Collider2D collision)
     {
         if (collision.gameObject.GetComponent<FoodObject>() != null)
         {
             Debug.Log("player no longer colliding with food");
-            //can't hit it anymore
+            //set target object back to null
             targetObject = null;
         }
     }
@@ -78,7 +78,7 @@ public class Player : MonoBehaviour
         if (collision.gameObject.GetComponent<FoodObject>() != null)
         {
             Debug.Log("player collides with food");
-            //can't hit it anymore
+            //set target object
             targetObject = collision.gameObject;
         }
 

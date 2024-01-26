@@ -18,6 +18,14 @@ public class Weapon : MonoBehaviour
             player.TriggerEnter2D(collision);
         }
 
-        Debug.Log("player collided with food");
+        //Debug.Log("player collided with food");
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if(player !=null)
+        {
+            player.TriggerExit2D(collision);
+        }
     }
 }
