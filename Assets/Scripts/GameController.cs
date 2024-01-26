@@ -3,6 +3,18 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
+public class Target
+{
+    public FoodType Type;
+    public int Number;
+
+    public Target(FoodType t, int n)
+    {
+        Type = t;
+        Number = n;
+    }
+}
+
 public class GameController : MonoBehaviour
 {
     //a class for keeping scores, trigger game over, initiate objects, etc.
@@ -17,14 +29,20 @@ public class GameController : MonoBehaviour
     public List<FoodAsset> FoodAssetList;
 
     private LevelConfig currentLevelConfig;
-    private FoodType targetFoodType;
     public FoodType TargetFoodType
     {
-        get { return targetFoodType; }
+        get { return targetList[0].Type; }
     }
+
+    public int TargetFoodNumber
+    {
+        get { return targetList[0].Number; }
+    }
+
     private int currentLevel = 0;
     private List<float> timeCountList = new List<float>();
     private Dictionary<FoodType, int> foodMap = new Dictionary<FoodType, int>();
+    private List<Target> targetList = new List<Target>();
 
     void Awake()
     {
@@ -38,9 +56,10 @@ public class GameController : MonoBehaviour
         timeCountList.Clear();
 
         currentLevelConfig = LevelConfigList[currentLevel];
-        targetFoodType = currentLevelConfig.TargetFoodType;
-        Debug.Log(targetFoodType.ToString());
-        var asset = FoodAssetList.Find(x => x.Type == targetFoodType);
+        var target = new Target(currentLevelConfig.TargetFoodType, currentLevelConfig.TargetFoodNumber);
+        targetList.Add(target);
+        
+        var asset = FoodAssetList.Find(x => x.Type == TargetFoodType);
         Img.sprite = asset.Sp;
         Number.text = $"x{currentLevelConfig.TargetFoodNumber}";
         foreach(var ele in currentLevelConfig.FoodList)
@@ -54,6 +73,21 @@ public class GameController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(targetList.Count == 0)
+        {
+            Debug.Log("==========================>½áÊøÁË");
+        }
+        else
+        {
+            if(TargetFoodNumber == 0)
+            {
+                targetList.RemoveAt(0);
+                var asset = FoodAssetList.Find(x => x.Type == TargetFoodType);
+                Img.sprite = asset.Sp;
+                Number.text = $"x{TargetFoodNumber}";
+            }
+        }
+
         for(int i = 0; i < currentLevelConfig.FoodList.Count; i++)
         {
             var levelFoodConfig = currentLevelConfig.FoodList[i];
