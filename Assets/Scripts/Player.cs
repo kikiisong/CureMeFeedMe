@@ -7,6 +7,7 @@ public class Player : MonoBehaviour
     public Animator PlayerAnimator;
     public Transform Weapon;
     public Animator WeaponAnimator;
+    public Transform Arrow;
 
     private float speed = 8;
 
@@ -23,19 +24,19 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //Vector3 ms = Input.mousePosition;
-        //ms = Camera.main.ScreenToWorldPoint(ms);//获取鼠标相对位置
-        //                                        //对象的位置
-        //Vector3 pos = this.transform.position;
-        //float angle; //计算鼠标位置与对象位置之间的角度
-        //Vector2 targetDir = ms - pos;
-        //hitDir = targetDir.normalized;
-        //angle = Vector2.Angle(targetDir, Vector3.up);
-        //if (ms.x > pos.x)
-        //{
-        //    angle = -angle;
-        //}
-        //Weapon.transform.eulerAngles = new Vector3(0, 0, angle);
+        Vector3 ms = Input.mousePosition;
+        ms = Camera.main.ScreenToWorldPoint(ms);//获取鼠标相对位置
+                                                //对象的位置
+        Vector3 pos = this.transform.position;
+        float angle; //计算鼠标位置与对象位置之间的角度
+        Vector2 targetDir = ms - pos;
+        hitDir = targetDir.normalized;
+        angle = Vector2.Angle(targetDir, Vector3.up);
+        if (ms.x > pos.x)
+        {
+            angle = -angle;
+        }
+        Arrow.transform.eulerAngles = new Vector3(0, 0, angle);
 
         if (Input.GetMouseButtonDown(0))
         {
@@ -43,8 +44,7 @@ public class Player : MonoBehaviour
             if(targetObject != null)
             {
                 targetObject.GetComponent<FoodObject>().isHitted = true;
-                //targetObject.GetComponent<FoodObject>().movingDir = hitDir;
-                targetObject.GetComponent<FoodObject>().movingDir = (targetObject.transform.position - transform.position).normalized;
+                targetObject.GetComponent<FoodObject>().movingDir = hitDir;
             }
         }
 
