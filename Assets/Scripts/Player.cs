@@ -8,7 +8,7 @@ public class Player : MonoBehaviour
     public Transform Weapon;
     public Animator WeaponAnimator;
     public Transform Arrow;
-
+    
     private float speed = 8;
 
     //for hitting

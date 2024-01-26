@@ -135,7 +135,7 @@ MonoBehaviour:
   isHitted: 0
   movingDir: {x: 0, y: 0}
   hitspeed: 3
-  foodType: 1
+  foodType: 0
   moveSpeed: 3
   hittedAnimationName: chef_rotate
 --- !u!58 &8774418165091577376

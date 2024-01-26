@@ -24,6 +24,7 @@ public class King : MonoBehaviour
             //food disappears
             Destroy(collision.collider.gameObject);
             //score or king reacts
+
         }
     }
 }

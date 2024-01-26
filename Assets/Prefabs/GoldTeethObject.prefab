@@ -50,7 +50,7 @@ MonoBehaviour:
   isHitted: 0
   movingDir: {x: 0, y: 0}
   hitspeed: 5
-  foodType: 0
+  foodType: 1
   moveSpeed: 5
   hittedAnimationName: rotate
 --- !u!58 &4301689636935028887

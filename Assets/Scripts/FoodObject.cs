@@ -5,8 +5,8 @@ using UnityEngine;
 
 public enum FoodType
 {
-    Good,
-    Bad,
+    Suger,
+    Teeth,
 }
 
 public class FoodObject : MonoBehaviour
@@ -23,12 +23,14 @@ public class FoodObject : MonoBehaviour
     public string hittedAnimationName;
 
     private Vector3 targetPos;
+    private Vector3 wanderTargetPos;
     
     // Start is called before the first frame update
     void Start()
     {
         isHitted = false;
         targetPos = GameObject.Find("King").transform.position;
+        wanderTargetPos = transform.position;
     }
 
     // Update is called once per frame
@@ -48,11 +50,28 @@ public class FoodObject : MonoBehaviour
         else
         {
             //foodAnimator.Play("chef_walk");
-            Vector3 dir = (targetPos - transform.position).normalized;
-            if (foodType == FoodType.Bad)
+            if (foodType != GameController.Instance.TargetFoodType)
             {
+                Vector3 dir = (targetPos - transform.position).normalized;
                 transform.position += new Vector3(dir.x, dir.y, 0) * moveSpeed * Time.deltaTime;
             }
+            else
+            {
+                if(Math.Abs(Vector2.Distance(transform.position, wanderTargetPos)) < 0.01f)
+                {
+                    wanderTargetPos = GameController.Instance.GetRandomWanderPoint();
+                }
+                Vector3 dir = (wanderTargetPos - transform.position).normalized;
+                transform.position += new Vector3(dir.x, dir.y, 0) * moveSpeed * Time.deltaTime;
+
+            }
+            
         }
+    }
+
+    protected void ReceiveSonicAttack()
+    {
+        Vector3 dir = (transform.position - targetPos).normalized;
+        transform.position += new Vector3(dir.x, dir.y, 0) * 3;
     }
 }
