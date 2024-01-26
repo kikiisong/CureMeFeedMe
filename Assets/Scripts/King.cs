@@ -21,6 +21,8 @@ public class King : MonoBehaviour
         if (collision.collider.gameObject.GetComponent<FoodObject>() != null)
         {
             Debug.Log("king collided with food");
+            //food disappears
+            Destroy(collision.collider.gameObject);
             //score or king reacts
         }
     }
