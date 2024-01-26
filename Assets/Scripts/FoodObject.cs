@@ -7,6 +7,8 @@ public class FoodObject : MonoBehaviour
 {
     // could be the parent class for different types of food if needed
 
+    public Animator foodAnimator;
+
     public bool isHitted;
     public Vector2 movingDir;
     public float hitspeed = 5.0f;
@@ -28,7 +30,11 @@ public class FoodObject : MonoBehaviour
             {
                 transform.position += new Vector3(movingDir.x, movingDir.y, 0) * hitspeed * Time.deltaTime;
             }
-            
+            foodAnimator.Play("chef_rotate");
+        }
+        else
+        {
+            //foodAnimator.Play("chef_walk");
         }
     }
 }
