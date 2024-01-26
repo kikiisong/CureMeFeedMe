@@ -5,7 +5,13 @@ using UnityEngine;
 public class GameController : MonoBehaviour
 {
     //a class for keeping scores, trigger game over, initiate objects, etc.
+    public static GameController Instance;
 
+
+    private void Awake()
+    {
+        Instance = this;
+    }
 
     // Start is called before the first frame update
     void Start()
