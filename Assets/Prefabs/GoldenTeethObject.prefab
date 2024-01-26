@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8690157421079683639}
   - component: {fileID: 4301689636935028887}
   m_Layer: 0
-  m_Name: GoldTeethObject
+  m_Name: GoldenTeethObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

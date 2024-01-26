@@ -7,6 +7,7 @@ public enum FoodType
 {
     Suger,
     Teeth,
+    GoldenTeeth
 }
 
 public class FoodObject : MonoBehaviour
@@ -50,20 +51,20 @@ public class FoodObject : MonoBehaviour
         else
         {
             //foodAnimator.Play("chef_walk");
-            if (foodType != GameController.Instance.TargetFoodType)
+            if(foodType == GameController.Instance.TargetFoodType 
+                || (foodType == FoodType.GoldenTeeth && GameController.Instance.TargetFoodType == FoodType.Teeth))
             {
-                Vector3 dir = (targetPos - transform.position).normalized;
-                transform.position += new Vector3(dir.x, dir.y, 0) * moveSpeed * Time.deltaTime;
-            }
-            else
-            {
-                if(Math.Abs(Vector2.Distance(transform.position, wanderTargetPos)) < 0.01f)
+                if (Math.Abs(Vector2.Distance(transform.position, wanderTargetPos)) < 0.01f)
                 {
                     wanderTargetPos = GameController.Instance.GetRandomWanderPoint();
                 }
                 Vector3 dir = (wanderTargetPos - transform.position).normalized;
                 transform.position += new Vector3(dir.x, dir.y, 0) * moveSpeed * Time.deltaTime;
-
+            }
+            else
+            {
+                Vector3 dir = (targetPos - transform.position).normalized;
+                transform.position += new Vector3(dir.x, dir.y, 0) * moveSpeed * Time.deltaTime;
             }
             
         }

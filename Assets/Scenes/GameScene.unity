@@ -1651,9 +1651,6 @@ MonoBehaviour:
     y: -10
     width: 36
     height: 10
-  interval: 2
-  ChefObject: {fileID: 8707988189020473703, guid: bf1bc63595f41e04ca2103981e146ce1, type: 3}
-  TeethObject: {fileID: 8586230985840409083, guid: cd1820c5dbeb4c5469c516134fd0660d, type: 3}
   WanderPoints:
   - {fileID: 1720338616}
   - {fileID: 1329145259}
@@ -1661,12 +1658,7 @@ MonoBehaviour:
   - {fileID: 228752216}
   - {fileID: 2137710085}
   - {fileID: 478735643}
-  GoodObjectList: []
-  BadObjectList: []
   PlayerController: {fileID: 1158520884}
-  TargetFoodType: 1
-  TargetFoodSprite: {fileID: 21300000, guid: a1591d46d40d31e4abf81b360e52b9ad, type: 3}
-  TargetFoodNumber: 10
   Img: {fileID: 2146013746}
   Number: {fileID: 543339964}
   LevelConfigList:
@@ -1679,6 +1671,9 @@ MonoBehaviour:
   - Type: 1
     Sp: {fileID: 21300000, guid: a1591d46d40d31e4abf81b360e52b9ad, type: 3}
     Prefab: {fileID: 8586230985840409083, guid: cd1820c5dbeb4c5469c516134fd0660d, type: 3}
+  - Type: 2
+    Sp: {fileID: 21300000, guid: ce9b5ab12c0cf744fb89171e4cece40e, type: 3}
+    Prefab: {fileID: 8705871936456466637, guid: 791d2d7b41bc13f428d57c63e818257e, type: 3}
 --- !u!1 &1416044552
 GameObject:
   m_ObjectHideFlags: 0
