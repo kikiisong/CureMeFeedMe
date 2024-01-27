@@ -138,7 +138,7 @@ MonoBehaviour:
   foodType: 0
   moveSpeed: 3
   hittedAnimationName: chef_rotate
-  sonicAttackPushDistance: 5
+  sonicAttackPushDistance: 8
 --- !u!58 &8774418165091577376
 CircleCollider2D:
   m_ObjectHideFlags: 0

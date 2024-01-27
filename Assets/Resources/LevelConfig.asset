@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: LevelConfig
   m_EditorClassIdentifier: 
   TargetFoodType: 1
-  TargetFoodNumber: 3
-  InitialScore: 4
+  TargetFoodNumber: 2
+  InitialScore: 5
   TotalScore: 10
-  TargetHitSpeed: 7
+  TargetHitSpeed: 5
   TargetMoveSpeed: 1
   NonTargetHitSpeed: 15
-  NonTargetMoveSpeed: 2
+  NonTargetMoveSpeed: 1
   FoodList:
   - Type: 1
     RefreshIntervalLower: 3
