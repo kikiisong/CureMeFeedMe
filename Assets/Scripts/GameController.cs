@@ -25,6 +25,7 @@ public class GameController : MonoBehaviour
     public Rect SpawnArea_L;
     public Rect SpawnArea_R;
     public Rect SpawnArea_Btm;
+    public Rect WanderArea;
     public List<Transform> WanderPoints;
     public Player PlayerController;
     public CameraController CameraCtrl;
@@ -203,7 +204,8 @@ public class GameController : MonoBehaviour
 
     public Vector3 GetRandomWanderPoint()
     {
-        int index = Random.Range(0, WanderPoints.Count);
-        return WanderPoints[index].position;
+        //int index = Random.Range(0, WanderPoints.Count);
+        //return WanderPoints[index].position;
+        return new Vector3(WanderArea.x + Random.Range(0, WanderArea.width), WanderArea.y + Random.Range(0, WanderArea.height), 0);
     }
 }

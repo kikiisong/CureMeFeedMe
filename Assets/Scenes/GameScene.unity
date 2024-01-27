@@ -1716,6 +1716,12 @@ MonoBehaviour:
     y: -10
     width: 36
     height: 3
+  WanderArea:
+    serializedVersion: 2
+    x: -18
+    y: -10
+    width: 36
+    height: 14
   WanderPoints:
   - {fileID: 1720338616}
   - {fileID: 1329145259}
