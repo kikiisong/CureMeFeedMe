@@ -20,7 +20,11 @@ public class King : MonoBehaviour
 
     private List<int> badToothIndexList = new List<int>();
     private Coroutine angryCoroutine;
-
+    public AudioClip[] soundSamples1;//chew
+    public AudioClip[] soundSamples2;//angry
+    public AudioClip[] soundSamples3;//gold teeth
+    public AudioClip[] soundSamples4;//teeth
+    private AudioSource audioSource;
     private void Awake()
     {
         SonicWaveGo.SetActive(false);
@@ -28,6 +32,7 @@ public class King : MonoBehaviour
     void Start()
     {
         need_teeth = true;
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -151,17 +156,20 @@ public class King : MonoBehaviour
                 if(foodObj.foodType == FoodType.Suger)
                 {
                     KingAnimator.Play("chew");
+                    PlayRandomSound(soundSamples1);
                 }
                 else
                 {
                     if (foodObj.foodType == FoodType.Teeth)
                     {
                         KingAnimator.Play("teeth");
+                        PlayRandomSound(soundSamples4);
                         AddATeeth();
                     }
                     else if (foodObj.foodType == FoodType.GoldenTeeth)
                     {
                         KingAnimator.Play("lol");
+                        PlayRandomSound(soundSamples3);
                         AddAGoldenTeeth();
 
                         var gos = GameObject.FindGameObjectsWithTag("Food");
@@ -183,10 +191,19 @@ public class King : MonoBehaviour
             }
         }
     }
-   
+    void PlayRandomSound(AudioClip[] audioClips)//
+    {
+        if (audioClips.Length > 0)
+        {
+            int randomIndex = UnityEngine.Random.Range(0, audioClips.Length);
+            audioSource.PlayOneShot(audioClips[randomIndex]);
+        }
+    }
+
     IEnumerator AngryCoroutine()
     {
         AngryIcons.SetActive(true);
+        PlayRandomSound(soundSamples2);
         yield return new WaitForSeconds(1);
         AngryIcons.SetActive(false);
     }

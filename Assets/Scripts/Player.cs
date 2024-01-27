@@ -8,7 +8,10 @@ public class Player : MonoBehaviour
     public Transform Weapon;
     public Animator WeaponAnimator;
     public Transform Arrow;
-    
+    public AudioClip[] soundSamples1;
+    public AudioClip[] soundSamples2;
+    private AudioSource audioSource;
+
     private float speed = 8;
 
     //for hitting
@@ -18,7 +21,7 @@ public class Player : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -43,9 +46,14 @@ public class Player : MonoBehaviour
             WeaponAnimator.Play("hit");
             if(targetObject != null)
             {
+                PlayRandomSound(soundSamples2);
                 targetObject.GetComponent<FoodObject>().isHitted = true;
                 targetObject.GetComponent<FoodObject>().movingDir = hitDir;
                 GameController.Instance.CameraCtrl.StartShake(0.5f, 0.5f, 0f, 0.04f, 5, 2);
+            }
+            else
+            {
+                PlayRandomSound(soundSamples1);
             }
         }
 
@@ -131,6 +139,15 @@ public class Player : MonoBehaviour
             Debug.Log("player collides with food");
             //set target object
             targetObject = null;
+        }
+    }
+
+    void PlayRandomSound(AudioClip[] audioClips)//
+    {
+        if (audioClips.Length > 0)
+        {
+            int randomIndex = Random.Range(0, audioClips.Length);
+            audioSource.PlayOneShot(audioClips[randomIndex]);
         }
     }
 }
