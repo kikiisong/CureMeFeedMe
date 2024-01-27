@@ -2957,7 +2957,7 @@ PrefabInstance:
     - target: {fileID: 613019598024974368, guid: 9fa1662394495184b9a725161707e730, type: 3}
       propertyPath: soundSamples2.Array.data[0]
       value: 
-      objectReference: {fileID: 8300000, guid: accd62b6b662f6d4596d8b1aaec63a33, type: 3}
+      objectReference: {fileID: 8300000, guid: 08268379f820cac4eb0b56fdcc467f7f, type: 3}
     - target: {fileID: 613019598024974368, guid: 9fa1662394495184b9a725161707e730, type: 3}
       propertyPath: soundSamples2.Array.data[1]
       value: 
