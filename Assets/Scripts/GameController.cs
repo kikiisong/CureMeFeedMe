@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class Target
@@ -27,6 +28,9 @@ public class GameController : MonoBehaviour
     public Text Number;
     public List<LevelConfig> LevelConfigList;
     public List<FoodAsset> FoodAssetList;
+
+    //scorekeeping
+    public int current_score;
 
     private LevelConfig currentLevelConfig;
     public FoodType TargetFoodType
@@ -68,6 +72,7 @@ public class GameController : MonoBehaviour
             foodMap[ele.Type] = 0;
         }
 
+        current_score = 30;
     }
 
     // Update is called once per frame
@@ -75,9 +80,15 @@ public class GameController : MonoBehaviour
     {
         if(targetList.Count == 0)
         {
+            SceneManager.LoadScene("Success_lv1");
             Debug.Log("==========================>Ω· ¯¡À");
         }
-        else
+        else if(current_score == 0)
+        {
+            //can be moved to scorekeeping function
+            SceneManager.LoadScene("Fail_lv1");
+        }
+        else 
         {
             if(TargetFoodNumber == 0)
             {
