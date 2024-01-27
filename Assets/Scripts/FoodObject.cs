@@ -22,6 +22,7 @@ public class FoodObject : MonoBehaviour
     public FoodType foodType;
     public float moveSpeed = 5.0f;
     public string hittedAnimationName;
+    public float sonicAttackPushDistance = 5;
 
     private Vector3 targetPos;
     private Vector3 wanderTargetPos;
@@ -90,6 +91,6 @@ public class FoodObject : MonoBehaviour
     public void ReceiveSonicAttack()
     {
         Vector3 dir = (transform.position - targetPos).normalized;
-        transform.position += new Vector3(dir.x, dir.y, 0) * 5;
+        transform.position += new Vector3(dir.x, dir.y, 0) * sonicAttackPushDistance;
     }
 }
