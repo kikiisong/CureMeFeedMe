@@ -29,8 +29,9 @@ public class GameController : MonoBehaviour
     public List<Transform> WanderPoints;
     public Player PlayerController;
     public CameraController CameraCtrl;
-    public Image Img;
-    public Text Number;
+    //public Image Img;
+    //public Text Number;
+    public Text TargetText;
     public List<LevelConfig> LevelConfigList;
     public List<FoodAsset> FoodAssetList;
 
@@ -81,8 +82,9 @@ public class GameController : MonoBehaviour
     
 
         var asset = FoodAssetList.Find(x => x.Type == TargetFoodType);
-        Img.sprite = asset.Sp;
-        Number.text = $"x{currentLevelConfig.TargetFoodNumber}";
+        //Img.sprite = asset.Sp;
+        //Number.text = $"x{currentLevelConfig.TargetFoodNumber}";
+        TargetText.text = TargetFoodType.ToString() + "!";
         foreach(var ele in currentLevelConfig.FoodList)
         {
             timeCountList.Add(Random.Range(ele.RefreshIntervalLower, ele.RefreshIntervalUpper));
@@ -97,13 +99,15 @@ public class GameController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Debug.Log(TargetFoodNumber);
   
             if(TargetFoodNumber == 0)
             {
                 current_target=nextTarget();
                 var asset = FoodAssetList.Find(x => x.Type == TargetFoodType);
-                Img.sprite = asset.Sp;
-                Number.text = $"x{TargetFoodNumber}";
+                //Img.sprite = asset.Sp;
+                //Number.text = $"x{TargetFoodNumber}";
+                TargetText.text= TargetFoodType.ToString() + "!";
             }
         
 
@@ -174,7 +178,7 @@ public class GameController : MonoBehaviour
         {
             Scored();
             current_target.Number-- ;
-            Number.text = $"x{current_target.Number}";
+            //Number.text = $"x{current_target.Number}";
         }
         else
         {
