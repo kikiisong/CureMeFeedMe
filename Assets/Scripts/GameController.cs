@@ -178,9 +178,8 @@ public class GameController : MonoBehaviour
             foodMap[type]--;
         }
 
-        //I see the type of golden teech is now teeth but golden teeth is also an option for type
-        //Q: will this work if type could be either teeth or golden teeth?
-        if(type == TargetFoodType)
+       
+        if(CheckTargetFood(type))
         {
             Scored();
             current_target.Number-- ;
