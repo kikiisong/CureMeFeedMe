@@ -127,7 +127,7 @@ public class GameController : MonoBehaviour
                     //get max number to be generated
                     int num = levelFoodConfig.MaxNumber - foodMap[levelFoodConfig.Type];
                     //make sure does not exceed max number
-                    num = Mathf.Min(Random.Range(levelFoodConfig.RefreshNumLower, levelFoodConfig.RefreshNumUpper), num);
+                    num = Mathf.Min(Random.Range(levelFoodConfig.RefreshNumLower, levelFoodConfig.RefreshNumUpper + 1), num);
                     for (int ii = 0; ii < num; ii++)
                     {
                         var asset = FoodAssetList.Find(x => x.Type == levelFoodConfig.Type);
