@@ -203,19 +203,21 @@ public class GameController : MonoBehaviour
     public void DestroyFood(FoodType type)
     {
         if(foodMap.ContainsKey(type)){
+            for (int i = 0; i < currentLevelConfig.FoodList.Count; i++)
+            {
+                var levelFoodConfig = currentLevelConfig.FoodList[i];
+                if(levelFoodConfig.MaxNumber == foodMap[type])
+                    timeCountList[i] = Random.Range(levelFoodConfig.RefreshIntervalLower, levelFoodConfig.RefreshIntervalUpper);
+            }
             foodMap[type]--;
         }
     }
 
     public void EatFood(FoodType type)
     {
-        if (foodMap.ContainsKey(type))
-        {
-            foodMap[type]--;
-        }
+        DestroyFood(type);
 
-       
-        if(CheckTargetFood(type))
+        if (CheckTargetFood(type))
         {
             Scored();
             current_target.Number-- ;
