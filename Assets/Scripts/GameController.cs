@@ -84,7 +84,9 @@ public class GameController : MonoBehaviour
             king.SetBadToothNumber(currentLevelConfig.TargetFoodNumber);
         }
 
-    
+        laugh_bar.initial_score = currentLevelConfig.InitialScore;
+        laugh_bar.total_score = currentLevelConfig.TotalScore;
+
 
         var asset = FoodAssetList.Find(x => x.Type == TargetFoodType);
         //Img.sprite = asset.Sp;
