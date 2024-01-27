@@ -33,7 +33,7 @@ public class Teeth : MonoBehaviour
         bad = transform.Find("bad").gameObject;
     }
 
-    public void ChangeState(TeethStateType state)
+    public void ChangeState(TeethStateType state, bool isImmediate = false)
     {
         this.state = state;
 
@@ -49,9 +49,16 @@ public class Teeth : MonoBehaviour
         }
         else
         {
-            bad.gameObject.SetActive(true);
             good.gameObject.SetActive(false);
-            hideCoroutine = StartCoroutine(HideCoroutine());
+            if (isImmediate)
+            {
+                bad.gameObject.SetActive(false);
+            }
+            else
+            {
+                bad.gameObject.SetActive(true);
+                hideCoroutine = StartCoroutine(HideCoroutine());
+            }
         }
     }
 

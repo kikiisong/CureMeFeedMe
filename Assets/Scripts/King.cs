@@ -51,7 +51,7 @@ public class King : MonoBehaviour
     //    }
     //}
 
-    public void SetBadToothNumber(int number)
+    public void SetBadToothNumber(int number, bool isImmediate = false)
     {
         badToothIndexList.Clear();
         for(int i = 0; i < ToothList.Count; i++)
@@ -75,7 +75,7 @@ public class King : MonoBehaviour
                     var teeth = item.GetComponent<Teeth>();
                     if(teeth != null)
                     {
-                        teeth.ChangeState(TeethStateType.Bad);
+                        teeth.ChangeState(TeethStateType.Bad, isImmediate);
                     }
                 }
             }

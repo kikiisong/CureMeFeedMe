@@ -82,7 +82,7 @@ public class GameController : MonoBehaviour
         current_target= new Target(currentLevelConfig.TargetFoodType, currentLevelConfig.TargetFoodNumber);
         if(currentLevelConfig.TargetFoodType == FoodType.Teeth)
         {
-            king.SetBadToothNumber(currentLevelConfig.TargetFoodNumber);
+            king.SetBadToothNumber(currentLevelConfig.TargetFoodNumber, true);
         }
 
         laugh_bar.initial_score = currentLevelConfig.InitialScore;
