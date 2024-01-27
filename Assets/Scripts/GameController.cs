@@ -45,6 +45,13 @@ public class GameController : MonoBehaviour
     //scorekeeping
     public int current_score;
 
+    //result display
+    public GameObject success_panel;
+    public GameObject failure_panel;
+
+    //freeze (result display & effect)
+    public bool isfrozen;
+
     //king
     public King king;
 
@@ -77,6 +84,7 @@ public class GameController : MonoBehaviour
     {
         foodMap.Clear();
         timeCountList.Clear();
+        isfrozen = false;
 
         currentLevelConfig = LevelConfigList[currentLevel];
         current_target= new Target(currentLevelConfig.TargetFoodType, currentLevelConfig.TargetFoodNumber);
@@ -108,53 +116,58 @@ public class GameController : MonoBehaviour
     void Update()
     {
         //Debug.Log(TargetFoodNumber);
-  
-            if(TargetFoodNumber == 0)
+        if (!isfrozen)
+        {
+            if (TargetFoodNumber == 0)
             {
                 //current_target=nextTarget();
                 //var asset = FoodAssetList.Find(x => x.Type == TargetFoodType);
                 //Img.sprite = asset.Sp;
                 //Number.text = $"x{TargetFoodNumber}";
                 switchTarget();
-                
+
             }
-        
 
-        for(int i = 0; i < currentLevelConfig.FoodList.Count; i++)
-        {
-            var levelFoodConfig = currentLevelConfig.FoodList[i];
-            timeCountList[i] = timeCountList[i] - Time.deltaTime;
-            if(timeCountList[i] < 0)
+
+            for (int i = 0; i < currentLevelConfig.FoodList.Count; i++)
             {
-                timeCountList[i] = Random.Range(levelFoodConfig.RefreshIntervalLower, levelFoodConfig.RefreshIntervalUpper);
-                if (foodMap[levelFoodConfig.Type] < levelFoodConfig.MaxNumber) {
-                    //get max number to be generated
-                    int num = levelFoodConfig.MaxNumber - foodMap[levelFoodConfig.Type];
-                    //make sure does not exceed max number
-                    num = Mathf.Min(Random.Range(levelFoodConfig.RefreshNumLower, levelFoodConfig.RefreshNumUpper + 1), num);
-                    for (int ii = 0; ii < num; ii++)
+                var levelFoodConfig = currentLevelConfig.FoodList[i];
+                timeCountList[i] = timeCountList[i] - Time.deltaTime;
+                if (timeCountList[i] < 0)
+                {
+                    timeCountList[i] = Random.Range(levelFoodConfig.RefreshIntervalLower, levelFoodConfig.RefreshIntervalUpper);
+                    if (foodMap[levelFoodConfig.Type] < levelFoodConfig.MaxNumber)
                     {
-                        var asset = FoodAssetList.Find(x => x.Type == levelFoodConfig.Type);
-                        var go = Instantiate(asset.Prefab);
-                        FoodObject foodObj = go.GetComponent<FoodObject>();
-                        if(foodObj != null) 
+                        //get max number to be generated
+                        int num = levelFoodConfig.MaxNumber - foodMap[levelFoodConfig.Type];
+                        //make sure does not exceed max number
+                        num = Mathf.Min(Random.Range(levelFoodConfig.RefreshNumLower, levelFoodConfig.RefreshNumUpper + 1), num);
+                        for (int ii = 0; ii < num; ii++)
                         {
-                            ResetFoodSpeed(foodObj);
-                        }
+                            var asset = FoodAssetList.Find(x => x.Type == levelFoodConfig.Type);
+                            var go = Instantiate(asset.Prefab);
+                            FoodObject foodObj = go.GetComponent<FoodObject>();
+                            if (foodObj != null)
+                            {
+                                ResetFoodSpeed(foodObj);
+                            }
 
-                        float which_area = Random.Range(0f, 100f);
-                        if(which_area <= 10)
-                        {
-                            go.transform.position = new Vector3(SpawnArea_L.x + Random.Range(0, SpawnArea_L.width), SpawnArea_L.y + Random.Range(0, SpawnArea_L.height), 0);
-                        }else if(which_area <=20)
-                        {
-                            go.transform.position = new Vector3(SpawnArea_R.x + Random.Range(0, SpawnArea_R.width), SpawnArea_R.y + Random.Range(0, SpawnArea_R.height), 0);
-                        }else
-                        {
-                            go.transform.position = new Vector3(SpawnArea_Btm.x + Random.Range(0, SpawnArea_Btm.width), SpawnArea_Btm.y + Random.Range(0, SpawnArea_Btm.height), 0);
+                            float which_area = Random.Range(0f, 100f);
+                            if (which_area <= 10)
+                            {
+                                go.transform.position = new Vector3(SpawnArea_L.x + Random.Range(0, SpawnArea_L.width), SpawnArea_L.y + Random.Range(0, SpawnArea_L.height), 0);
+                            }
+                            else if (which_area <= 20)
+                            {
+                                go.transform.position = new Vector3(SpawnArea_R.x + Random.Range(0, SpawnArea_R.width), SpawnArea_R.y + Random.Range(0, SpawnArea_R.height), 0);
+                            }
+                            else
+                            {
+                                go.transform.position = new Vector3(SpawnArea_Btm.x + Random.Range(0, SpawnArea_Btm.width), SpawnArea_Btm.y + Random.Range(0, SpawnArea_Btm.height), 0);
+                            }
+
+                            foodMap[levelFoodConfig.Type]++;
                         }
-                    
-                        foodMap[levelFoodConfig.Type]++;
                     }
                 }
             }
@@ -233,8 +246,12 @@ public class GameController : MonoBehaviour
     {
         current_score++;
         laugh_bar.calculateLength(current_score);
-        if(current_score >= 30)
-            SceneManager.LoadScene("Success_lv1");
+        if(current_score >= currentLevelConfig.TotalScore)
+        {
+            freeze();
+            success_panel.SetActive(true);
+        }
+            //SceneManager.LoadScene("Success_lv1");
 
     }
 
@@ -244,9 +261,21 @@ public class GameController : MonoBehaviour
         laugh_bar.calculateLength(current_score);
         if (current_score <= 0)
         {
-            SceneManager.LoadScene("Fail_lv1");
+            freeze();
+            failure_panel.SetActive(true);
+            //SceneManager.LoadScene("Fail_lv1");
         }
 
+    }
+
+    public void freeze()
+    {
+        isfrozen = true;
+        FoodObject[] allFoodInScene = FindObjectsOfType<FoodObject>();
+        foreach (FoodObject food in allFoodInScene)
+        {
+            food.isfrozen = true;
+        }
     }
 
     public Vector3 GetRandomWanderPoint()

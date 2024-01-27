@@ -17,6 +17,7 @@ public class FoodObject : MonoBehaviour
     public Animator foodAnimator;
 
     public bool isHitted;
+    public bool isfrozen;
     public Vector2 movingDir;
     public float hitspeed = 5.0f;
     public FoodType foodType;
@@ -31,6 +32,7 @@ public class FoodObject : MonoBehaviour
     void Start()
     {
         isHitted = false;
+        isfrozen = false;
         targetPos = GameObject.Find("King").transform.position;
         wanderTargetPos = transform.position;
     }
@@ -38,63 +40,68 @@ public class FoodObject : MonoBehaviour
     // Update is called once per frame
     protected void Update()
     {
-        if (isHitted)
+        if (!isfrozen)
         {
-            if(Math.Abs(transform.position.x) > 20 || Math.Abs(transform.position.y) > 10)
+
+
+            if (isHitted)
             {
-                if (GameController.Instance.IsBounceOpen)
+                if (Math.Abs(transform.position.x) > 20 || Math.Abs(transform.position.y) > 10)
                 {
-                    var x = movingDir.x;
-                    var y = movingDir.y;
-                    if (Math.Abs(transform.position.x) > 20) x = -x;
-                    if (Math.Abs(transform.position.y) > 10) y = -y;
-                    movingDir = new Vector2(x, y);
-                    transform.position += new Vector3(movingDir.x, movingDir.y, 0) * hitspeed * Time.deltaTime;
+                    if (GameController.Instance.IsBounceOpen)
+                    {
+                        var x = movingDir.x;
+                        var y = movingDir.y;
+                        if (Math.Abs(transform.position.x) > 20) x = -x;
+                        if (Math.Abs(transform.position.y) > 10) y = -y;
+                        movingDir = new Vector2(x, y);
+                        transform.position += new Vector3(movingDir.x, movingDir.y, 0) * hitspeed * Time.deltaTime;
+                    }
+                    else
+                    {
+                        Destroy(gameObject);
+                        GameController.Instance.DestroyFood(foodType);
+                    }
                 }
                 else
                 {
-                    Destroy(gameObject);
-                    GameController.Instance.DestroyFood(foodType);
+                    transform.position += new Vector3(movingDir.x, movingDir.y, 0) * hitspeed * Time.deltaTime;
                 }
+                if (foodAnimator != null) foodAnimator.Play(hittedAnimationName);
             }
             else
             {
-                transform.position += new Vector3(movingDir.x, movingDir.y, 0) * hitspeed * Time.deltaTime;
-            }
-            if(foodAnimator != null) foodAnimator.Play(hittedAnimationName);
-        }
-        else
-        {
-            //foodAnimator.Play("chef_walk");
-            if(foodType == GameController.Instance.TargetFoodType 
-                || (foodType == FoodType.GoldenTeeth && GameController.Instance.TargetFoodType == FoodType.Teeth))
-            {
-                if (Math.Abs(Vector2.Distance(transform.position, wanderTargetPos)) < 0.01f)
+                //foodAnimator.Play("chef_walk");
+                if (foodType == GameController.Instance.TargetFoodType
+                    || (foodType == FoodType.GoldenTeeth && GameController.Instance.TargetFoodType == FoodType.Teeth))
                 {
-                    wanderTargetPos = GameController.Instance.GetRandomWanderPoint();
+                    if (Math.Abs(Vector2.Distance(transform.position, wanderTargetPos)) < 0.01f)
+                    {
+                        wanderTargetPos = GameController.Instance.GetRandomWanderPoint();
+                    }
+                    Vector3 dir = (wanderTargetPos - transform.position).normalized;
+                    transform.position += new Vector3(dir.x, dir.y, 0) * moveSpeed * Time.deltaTime;
+                    if (dir.x < 0)
+                    {
+                        foodAnimator.transform.localScale = Vector3.one;
+                    }
+                    else if (dir.x > 0)
+                    {
+                        foodAnimator.transform.localScale = new Vector3(-1, 1, 1);
+                    }
                 }
-                Vector3 dir = (wanderTargetPos - transform.position).normalized;
-                transform.position += new Vector3(dir.x, dir.y, 0) * moveSpeed * Time.deltaTime;
-                if (dir.x < 0)
+                else
                 {
-                    foodAnimator.transform.localScale = Vector3.one;
-                }
-                else if (dir.x > 0)
-                {
-                    foodAnimator.transform.localScale = new Vector3(-1, 1, 1);
-                }
-            }
-            else
-            {
-                Vector3 dir = (targetPos - transform.position).normalized;
-                transform.position += new Vector3(dir.x, dir.y, 0) * moveSpeed * Time.deltaTime;
-                if (dir.x < 0)
-                {
-                    foodAnimator.transform.localScale = Vector3.one;
-                }
-                else if (dir.x > 0)
-                {
-                    foodAnimator.transform.localScale = new Vector3(-1, 1, 1);
+                    Vector3 dir = (targetPos - transform.position).normalized;
+                    transform.position += new Vector3(dir.x, dir.y, 0) * moveSpeed * Time.deltaTime;
+                    if (dir.x < 0)
+                    {
+                        foodAnimator.transform.localScale = Vector3.one;
+                    }
+                    else if (dir.x > 0)
+                    {
+                        foodAnimator.transform.localScale = new Vector3(-1, 1, 1);
+                    }
                 }
             }
         }
