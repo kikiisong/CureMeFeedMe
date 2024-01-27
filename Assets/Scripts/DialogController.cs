@@ -29,7 +29,7 @@ public class DialogController : MonoBehaviour
             }
             else
             {
-                SceneManager.LoadScene("GameScene");
+                SceneManager.LoadScene("GameScene_lv1");
             }
         }
     }

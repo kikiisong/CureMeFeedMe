@@ -12,18 +12,15 @@ EditorBuildSettings:
     path: Assets/Scenes/DialogIntro.unity
     guid: eae9797c803a2b34494d20e46201a93e
   - enabled: 1
-    path: Assets/Scenes/GameScene.unity
+    path: Assets/Scenes/GameScene_lv1.unity
     guid: ccfb578b52ab0154fa2877c0cbdd88f0
-  - enabled: 1
-    path: Assets/Scenes/Success_lv1.unity
-    guid: 70e4e8fcbd0704540b6182825ea7aea2
-  - enabled: 1
-    path: Assets/Scenes/Fail_lv1.unity
-    guid: f1c7d3d038e405348bbec62f53f03dc5
   - enabled: 1
     path: Assets/Scenes/Credits.unity
     guid: 9116bd4ac88058844b90aea0eba18f8d
   - enabled: 1
-    path: Assets/Scenes/GameScene 02.unity
+    path: Assets/Scenes/GameScene_lv2.unity
     guid: 1a9737e5382f1364c9f1616bfbc44c06
+  - enabled: 1
+    path: Assets/Scenes/GameScene_lv1_restart.unity
+    guid: 422c695afe54a2741a7a287837562cb2
   m_configObjects: {}
