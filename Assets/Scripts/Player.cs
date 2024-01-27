@@ -70,7 +70,7 @@ public class Player : MonoBehaviour
     //    {
     //        Debug.Log("player collides with food");
     //        //set target object
-    //        targetObject = collision.gameObject;
+    //        targetObject = null;
     //    }
     //}
 
@@ -121,7 +121,7 @@ public class Player : MonoBehaviour
         {
             Debug.Log("player collides with food");
             //set target object
-            targetObject = collision.gameObject;
+            targetObject = null;
         }
     }
 }
