@@ -12,6 +12,7 @@ public class LevelFoodConfig
     public int RefreshNumLower;
     public int RefreshNumUpper;
     public int MaxNumber;
+    public float StartDelay;
 
 }
 
@@ -19,6 +20,12 @@ public class LevelConfig : ScriptableObject
 {
     public FoodType TargetFoodType;
     public int TargetFoodNumber;
+    public float InitialScore;
+    public float TotalScore;
+    public float TargetHitSpeed;
+    public float TargetMoveSpeed;
+    public float NonTargetHitSpeed;
+    public float NonTargetMoveSpeed;
     public List<LevelFoodConfig> FoodList;
 
     [UnityEditor.MenuItem("Assets/创建关卡资源")]
