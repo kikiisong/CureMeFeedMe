@@ -1650,12 +1650,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48a600e24fcd6664680ae8597852a20e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SpawnArea:
+  SpawnArea_L:
+    serializedVersion: 2
+    x: -18
+    y: -10
+    width: 3
+    height: 10
+  SpawnArea_R:
+    serializedVersion: 2
+    x: 15
+    y: -10
+    width: 3
+    height: 10
+  SpawnArea_Btm:
     serializedVersion: 2
     x: -18
     y: -10
     width: 36
-    height: 10
+    height: 3
   WanderPoints:
   - {fileID: 1720338616}
   - {fileID: 1329145259}

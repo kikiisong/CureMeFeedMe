@@ -22,7 +22,9 @@ public class GameController : MonoBehaviour
     //a class for keeping scores, trigger game over, initiate objects, etc.
     public static GameController Instance;
 
-    public Rect SpawnArea;
+    public Rect SpawnArea_L;
+    public Rect SpawnArea_R;
+    public Rect SpawnArea_Btm;
     public List<Transform> WanderPoints;
     public Player PlayerController;
     public CameraController CameraCtrl;
@@ -112,13 +114,27 @@ public class GameController : MonoBehaviour
             {
                 timeCountList[i] = Random.Range(levelFoodConfig.RefreshIntervalLower, levelFoodConfig.RefreshIntervalUpper);
                 if (foodMap[levelFoodConfig.Type] < levelFoodConfig.MaxNumber) {
+                    //get max number to be generated
                     int num = levelFoodConfig.MaxNumber - foodMap[levelFoodConfig.Type];
+                    //make sure does not exceed max number
                     num = Mathf.Min(Random.Range(levelFoodConfig.RefreshNumLower, levelFoodConfig.RefreshNumUpper), num);
                     for (int ii = 0; ii < num; ii++)
                     {
                         var asset = FoodAssetList.Find(x => x.Type == levelFoodConfig.Type);
                         var go = Instantiate(asset.Prefab);
-                        go.transform.position = new Vector3(SpawnArea.x + Random.Range(0, SpawnArea.width), SpawnArea.y + Random.Range(0, SpawnArea.height), 0);
+
+                        float which_area = Random.Range(0f, 100f);
+                        if(which_area <= 10)
+                        {
+                            go.transform.position = new Vector3(SpawnArea_L.x + Random.Range(0, SpawnArea_L.width), SpawnArea_L.y + Random.Range(0, SpawnArea_L.height), 0);
+                        }else if(which_area <=20)
+                        {
+                            go.transform.position = new Vector3(SpawnArea_R.x + Random.Range(0, SpawnArea_R.width), SpawnArea_R.y + Random.Range(0, SpawnArea_R.height), 0);
+                        }else
+                        {
+                            go.transform.position = new Vector3(SpawnArea_Btm.x + Random.Range(0, SpawnArea_Btm.width), SpawnArea_Btm.y + Random.Range(0, SpawnArea_Btm.height), 0);
+                        }
+                    
                         foodMap[levelFoodConfig.Type]++;
                     }
                 }
