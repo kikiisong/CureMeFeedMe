@@ -105,7 +105,7 @@ public class Player : MonoBehaviour
 
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    /*private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.GetComponent<FoodObject>() != null)
         {
@@ -113,15 +113,15 @@ public class Player : MonoBehaviour
             //set target object
             targetObject = collision.gameObject;
         }
-    }
+    }*/
 
-    private void OnTriggerExit2D(Collider2D collision)
+    /*private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.gameObject.GetComponent<FoodObject>() != null)
         {
             Debug.Log("player collides with food");
             //set target object
-            targetObject = collision.gameObject;
+            targetObject = null;
         }
-    }
+    }*/
 }

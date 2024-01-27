@@ -14,6 +14,7 @@ public class DialogController : MonoBehaviour
     void Start()
     {
         dialog_idx = 0;
+        dialog_text.text = dialogs[dialog_idx];
     }
 
     // Update is called once per frame
@@ -25,7 +26,8 @@ public class DialogController : MonoBehaviour
             if (dialog_idx < dialogs.Length)
             {
                 dialog_text.text = dialogs[dialog_idx];
-            }else
+            }
+            else
             {
                 SceneManager.LoadScene("GameScene");
             }
