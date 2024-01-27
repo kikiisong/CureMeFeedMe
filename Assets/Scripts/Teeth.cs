@@ -21,6 +21,7 @@ public class Teeth : MonoBehaviour
     private GameObject bad;
     private TeethStateType state;
     private TeethColorType color;
+    private Coroutine hideCoroutine;
 
     public TeethStateType TeethState { get { return state; } }
     public TeethColorType TeethColor { get { return color; } }
@@ -35,6 +36,12 @@ public class Teeth : MonoBehaviour
     public void ChangeState(TeethStateType state)
     {
         this.state = state;
+
+        if(hideCoroutine != null)
+        {
+            StopCoroutine(hideCoroutine);
+        }
+
         if(state == TeethStateType.Good)
         {
             bad.gameObject.SetActive(false);
@@ -44,7 +51,15 @@ public class Teeth : MonoBehaviour
         {
             bad.gameObject.SetActive(true);
             good.gameObject.SetActive(false);
+            hideCoroutine = StartCoroutine(HideCoroutine());
         }
+    }
+
+    IEnumerator HideCoroutine()
+    {
+        yield return new WaitForSeconds(2f);
+        bad.gameObject.SetActive(false);
+        good.gameObject.SetActive(false);
     }
 
     public void SetColor(TeethColorType color)

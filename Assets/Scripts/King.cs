@@ -13,10 +13,12 @@ public class King : MonoBehaviour
     public bool need_teeth;
     public int missing_teeth;
     public Animator KingAnimator;
+    public GameObject AngryIcons;
     // Start is called before the first frame update
     public List<ToothAtTheSameLocation> ToothList;
 
     private List<int> badToothIndexList = new List<int>();
+    private Coroutine angryCoroutine;
 
     void Start()
     {
@@ -26,7 +28,7 @@ public class King : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        KingAnimator.SetBool("IsTeethMissing", badToothIndexList.Count != 0);
     }
 
     //private void OnCollisionEnter2D(Collision2D collision)
@@ -159,9 +161,19 @@ public class King : MonoBehaviour
             }
             else
             {
-                KingAnimator.Play("ouch");
+                if(angryCoroutine != null)
+                {
+                    StopCoroutine(angryCoroutine);
+                }
+                StartCoroutine(AngryCoroutine());
             }
         }
     }
    
+    IEnumerator AngryCoroutine()
+    {
+        AngryIcons.SetActive(true);
+        yield return new WaitForSeconds(1);
+        AngryIcons.SetActive(false);
+    }
 }
