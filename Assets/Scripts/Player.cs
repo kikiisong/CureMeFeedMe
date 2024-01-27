@@ -63,29 +63,29 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void OnCollisionExit2D(Collision2D collision)
-    {
-        if (collision.gameObject.GetComponent<FoodObject>() != null)
-        {
-            Debug.Log("player collides with food");
-            //set target object
-            targetObject = collision.gameObject;
-        }
-    }
+    //private void OnCollisionExit2D(Collision2D collision)
+    //{
+    //    if (collision.gameObject.GetComponent<FoodObject>() != null)
+    //    {
+    //        Debug.Log("player collides with food");
+    //        //set target object
+    //        targetObject = collision.gameObject;
+    //    }
+    //}
 
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.gameObject.GetComponent<FoodObject>() != null)
-        {
-            Debug.Log("player collides with food");
-            //set target object
-            targetObject = collision.gameObject;
-        }
-    }
+    //private void OnCollisionEnter2D(Collision2D collision)
+    //{
+    //    if (collision.gameObject.GetComponent<FoodObject>() != null)
+    //    {
+    //        Debug.Log("player collides with food");
+    //        //set target object
+    //        targetObject = collision.gameObject;
+    //    }
+    //}
 
     public void TriggerExit2D(Collider2D collision)
     {
-        if (collision.gameObject.GetComponent<FoodObject>() != null)
+        if (collision.GetComponent<FoodObject>() != null)
         {
             Debug.Log("player no longer colliding with food");
             //set target object back to null
@@ -95,7 +95,7 @@ public class Player : MonoBehaviour
 
     public void TriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.GetComponent<FoodObject>() != null)
+        if (collision.GetComponent<FoodObject>() != null)
         {
             Debug.Log("player collides with food");
             //set target object
@@ -104,4 +104,23 @@ public class Player : MonoBehaviour
 
     }
 
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.GetComponent<FoodObject>() != null)
+        {
+            Debug.Log("player collides with food");
+            //set target object
+            targetObject = collision.gameObject;
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject.GetComponent<FoodObject>() != null)
+        {
+            Debug.Log("player collides with food");
+            //set target object
+            targetObject = collision.gameObject;
+        }
+    }
 }

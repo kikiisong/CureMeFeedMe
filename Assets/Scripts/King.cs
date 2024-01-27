@@ -18,17 +18,32 @@ public class King : MonoBehaviour
         
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    //private void OnCollisionEnter2D(Collision2D collision)
+    //{
+    //    var foodObj = collision.collider.gameObject.GetComponent<FoodObject>();
+    //    if (foodObj != null)
+    //    {
+    //        Debug.Log("king collided with food");
+    //        //food disappears
+    //        Destroy(collision.collider.gameObject);
+    //        //score or king reacts
+
+            
+    //        GameController.Instance.EatFood(foodObj.foodType);
+    //    }
+    //}
+
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        var foodObj = collision.collider.gameObject.GetComponent<FoodObject>();
+        var foodObj = collision.GetComponent<FoodObject>();
         if (foodObj != null)
         {
             Debug.Log("king collided with food");
             //food disappears
-            Destroy(collision.collider.gameObject);
+            Destroy(collision.gameObject);
             //score or king reacts
 
-            
+
             GameController.Instance.EatFood(foodObj.foodType);
         }
     }
