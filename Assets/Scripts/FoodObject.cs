@@ -42,8 +42,20 @@ public class FoodObject : MonoBehaviour
         {
             if(Math.Abs(transform.position.x) > 20 || Math.Abs(transform.position.y) > 10)
             {
-                Destroy(gameObject);
-                GameController.Instance.DestroyFood(foodType);
+                if (GameController.Instance.IsBounceOpen)
+                {
+                    var x = movingDir.x;
+                    var y = movingDir.y;
+                    if (Math.Abs(transform.position.x) > 20) x = -x;
+                    if (Math.Abs(transform.position.y) > 10) y = -y;
+                    movingDir = new Vector2(x, y);
+                    transform.position += new Vector3(movingDir.x, movingDir.y, 0) * hitspeed * Time.deltaTime;
+                }
+                else
+                {
+                    Destroy(gameObject);
+                    GameController.Instance.DestroyFood(foodType);
+                }
             }
             else
             {
