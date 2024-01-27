@@ -72,7 +72,7 @@ public class FoodObject : MonoBehaviour
         }
     }
 
-    protected void ReceiveSonicAttack()
+    public void ReceiveSonicAttack()
     {
         Vector3 dir = (transform.position - targetPos).normalized;
         transform.position += new Vector3(dir.x, dir.y, 0) * 3;

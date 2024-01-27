@@ -1,13 +1,23 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class King : MonoBehaviour
 {
+    [Serializable]
+    public struct ToothAtTheSameLocation
+    {
+        public List<GameObject> Tooth;
+    }
     public bool need_teeth;
     public int missing_teeth;
     public Animator KingAnimator;
     // Start is called before the first frame update
+    public List<ToothAtTheSameLocation> ToothList;
+
+    private List<int> badToothIndexList = new List<int>();
+
     void Start()
     {
         need_teeth = true;
@@ -34,6 +44,76 @@ public class King : MonoBehaviour
     //    }
     //}
 
+    public void SetBadToothNumber(int number)
+    {
+        badToothIndexList.Clear();
+        for(int i = 0; i < number; i++)
+        {
+            badToothIndexList.Add(i);
+        }
+
+        for (int i = 0; i < ToothList.Count; i++)
+        {
+            var tooth = ToothList[i].Tooth;
+            if (badToothIndexList.Contains(i))
+            {
+                foreach (var item in tooth)
+                {
+                    var teeth = item.GetComponent<Teeth>();
+                    if(teeth != null)
+                    {
+                        teeth.ChangeState(TeethStateType.Bad);
+                    }
+                }
+            }
+            else
+            {
+                foreach (var item in tooth)
+                {
+                    var teeth = item.GetComponent<Teeth>();
+                    if (teeth != null)
+                    {
+                        teeth.ChangeState(TeethStateType.Good);
+                    }
+                }
+            }
+        }
+    }
+
+    public void AddATeeth()
+    {
+        if (badToothIndexList.Count == 0) return;
+        int index = badToothIndexList[badToothIndexList.Count - 1];
+        badToothIndexList.RemoveAt(badToothIndexList.Count - 1);
+        var tooth = ToothList[index].Tooth;
+        foreach (var item in tooth)
+        {
+            var teeth = item.GetComponent<Teeth>();
+            if (teeth != null)
+            {
+                teeth.ChangeState(TeethStateType.Good);
+                teeth.SetColor(TeethColorType.White);
+            }
+        }
+    }
+
+    public void AddAGoldenTeeth()
+    {
+        if (badToothIndexList.Count == 0) return;
+        int index = badToothIndexList[badToothIndexList.Count - 1];
+        badToothIndexList.RemoveAt(badToothIndexList.Count - 1);
+        var tooth = ToothList[index].Tooth;
+        foreach (var item in tooth)
+        {
+            var teeth = item.GetComponent<Teeth>();
+            if (teeth != null)
+            {
+                teeth.ChangeState(TeethStateType.Good);
+                teeth.SetColor(TeethColorType.Golden);
+            }
+        }
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         var foodObj = collision.GetComponent<FoodObject>();
@@ -46,6 +126,42 @@ public class King : MonoBehaviour
 
 
             GameController.Instance.EatFood(foodObj.foodType);
+
+            if (GameController.Instance.CheckTargetFood(foodObj.foodType))
+            {
+                if(foodObj.foodType == FoodType.Suger)
+                {
+                    KingAnimator.Play("chew");
+                }
+                else
+                {
+                    if (foodObj.foodType == FoodType.Teeth)
+                    {
+                        KingAnimator.Play("teeth");
+                        AddATeeth();
+                    }
+                    else if (foodObj.foodType == FoodType.GoldenTeeth)
+                    {
+                        KingAnimator.Play("lol");
+                        AddAGoldenTeeth();
+
+                        var gos = GameObject.FindGameObjectsWithTag("Food");
+                        for (int i = 0; i < gos.Length; i++)
+                        {
+                            var food = gos[i].GetComponent<FoodObject>();
+                            if (food != null && food != foodObj)
+                            {
+                                food.ReceiveSonicAttack();
+                            }
+                        }
+                    }
+                }
+            }
+            else
+            {
+                KingAnimator.Play("ouch");
+            }
         }
     }
+   
 }

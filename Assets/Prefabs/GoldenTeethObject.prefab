@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4301689636935028887}
   m_Layer: 0
   m_Name: GoldenTeethObject
-  m_TagString: Untagged
+  m_TagString: Food
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -50,7 +50,7 @@ MonoBehaviour:
   isHitted: 0
   movingDir: {x: 0, y: 0}
   hitspeed: 5
-  foodType: 1
+  foodType: 2
   moveSpeed: 5
   hittedAnimationName: rotate
 --- !u!58 &4301689636935028887

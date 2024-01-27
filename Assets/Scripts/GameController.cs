@@ -75,6 +75,11 @@ public class GameController : MonoBehaviour
 
         currentLevelConfig = LevelConfigList[currentLevel];
         current_target= new Target(currentLevelConfig.TargetFoodType, currentLevelConfig.TargetFoodNumber);
+        if(currentLevelConfig.TargetFoodType == FoodType.Teeth)
+        {
+            king.SetBadToothNumber(currentLevelConfig.TargetFoodNumber);
+        }
+
     
 
         var asset = FoodAssetList.Find(x => x.Type == TargetFoodType);
@@ -134,6 +139,7 @@ public class GameController : MonoBehaviour
         }
         else
         {
+            king.SetBadToothNumber(currentLevelConfig.TargetFoodNumber);
             return new Target(FoodType.Teeth, Random.Range(min_teeth_fall,max_teeth_fall+1));
         }
     }
@@ -189,5 +195,12 @@ public class GameController : MonoBehaviour
     {
         int index = Random.Range(0, WanderPoints.Count);
         return WanderPoints[index].position;
+    }
+
+    public bool CheckTargetFood(FoodType type)
+    {
+        if (type == TargetFoodType) return true;
+        if (type == FoodType.GoldenTeeth && TargetFoodType == FoodType.Teeth) return true;
+        return false;
     }
 }
