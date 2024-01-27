@@ -40,6 +40,7 @@ public class GameController : MonoBehaviour
     public int min_teeth_fall = 1;
     public int num_sweets_to_teeth_fall = 5;
     public int num_sweets_subsequent_teeth_fall = 3;
+    public bool IsBounceOpen = false;
 
     //scorekeeping
     public int current_score;
@@ -94,7 +95,7 @@ public class GameController : MonoBehaviour
         TargetText.text = TargetFoodType.ToString() + "!";
         foreach(var ele in currentLevelConfig.FoodList)
         {
-            timeCountList.Add(ele.StartDelay);
+            timeCountList.Add(ele.StartDelay + Random.Range(ele.RefreshIntervalLower, ele.RefreshIntervalUpper));
             foodMap[ele.Type] = 0;
         }
 
