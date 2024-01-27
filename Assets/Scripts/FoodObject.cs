@@ -62,13 +62,28 @@ public class FoodObject : MonoBehaviour
                 }
                 Vector3 dir = (wanderTargetPos - transform.position).normalized;
                 transform.position += new Vector3(dir.x, dir.y, 0) * moveSpeed * Time.deltaTime;
+                if (dir.x < 0)
+                {
+                    foodAnimator.transform.localScale = Vector3.one;
+                }
+                else if (dir.x > 0)
+                {
+                    foodAnimator.transform.localScale = new Vector3(-1, 1, 1);
+                }
             }
             else
             {
                 Vector3 dir = (targetPos - transform.position).normalized;
                 transform.position += new Vector3(dir.x, dir.y, 0) * moveSpeed * Time.deltaTime;
+                if (dir.x < 0)
+                {
+                    foodAnimator.transform.localScale = Vector3.one;
+                }
+                else if (dir.x > 0)
+                {
+                    foodAnimator.transform.localScale = new Vector3(-1, 1, 1);
+                }
             }
-            
         }
     }
 
