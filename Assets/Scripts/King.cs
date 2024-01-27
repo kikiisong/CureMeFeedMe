@@ -16,10 +16,15 @@ public class King : MonoBehaviour
     public GameObject AngryIcons;
     // Start is called before the first frame update
     public List<ToothAtTheSameLocation> ToothList;
+    public GameObject SonicWaveGo;
 
     private List<int> badToothIndexList = new List<int>();
     private Coroutine angryCoroutine;
 
+    private void Awake()
+    {
+        SonicWaveGo.SetActive(false);
+    }
     void Start()
     {
         need_teeth = true;
@@ -168,6 +173,7 @@ public class King : MonoBehaviour
                                 food.ReceiveSonicAttack();
                             }
                         }
+                        SonicWaveGo.SetActive(true);
                     }
                 }
             }
