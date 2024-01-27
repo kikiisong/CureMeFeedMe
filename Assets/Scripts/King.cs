@@ -135,6 +135,12 @@ public class King : MonoBehaviour
 
             GameController.Instance.EatFood(foodObj.foodType);
 
+            if (angryCoroutine != null)
+            {
+                StopCoroutine(angryCoroutine);
+                AngryIcons.SetActive(false);
+            }
+
             if (GameController.Instance.CheckTargetFood(foodObj.foodType))
             {
                 if(foodObj.foodType == FoodType.Suger)
@@ -167,10 +173,6 @@ public class King : MonoBehaviour
             }
             else
             {
-                if(angryCoroutine != null)
-                {
-                    StopCoroutine(angryCoroutine);
-                }
                 StartCoroutine(AngryCoroutine());
             }
         }
