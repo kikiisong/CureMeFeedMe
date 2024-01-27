@@ -53,6 +53,7 @@ MonoBehaviour:
   foodType: 2
   moveSpeed: 5
   hittedAnimationName: rotate
+  sonicAttackPushDistance: 5
 --- !u!58 &4301689636935028887
 CircleCollider2D:
   m_ObjectHideFlags: 0
