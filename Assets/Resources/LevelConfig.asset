@@ -13,17 +13,23 @@ MonoBehaviour:
   m_Name: LevelConfig
   m_EditorClassIdentifier: 
   TargetFoodType: 1
-  TargetFoodNumber: 2
+  TargetFoodNumber: 3
   FoodList:
   - Type: 0
-    RefreshIntervalLower: 1
-    RefreshIntervalUpper: 3
+    RefreshIntervalLower: 3
+    RefreshIntervalUpper: 6
     RefreshNumLower: 1
-    RefreshNumUpper: 2
-    MaxNumber: 5
-  - Type: 1
-    RefreshIntervalLower: 1
-    RefreshIntervalUpper: 3
-    RefreshNumLower: 1
-    RefreshNumUpper: 2
+    RefreshNumUpper: 1
     MaxNumber: 3
+  - Type: 1
+    RefreshIntervalLower: 3
+    RefreshIntervalUpper: 5
+    RefreshNumLower: 1
+    RefreshNumUpper: 1
+    MaxNumber: 2
+  - Type: 2
+    RefreshIntervalLower: 6
+    RefreshIntervalUpper: 10
+    RefreshNumLower: 1
+    RefreshNumUpper: 1
+    MaxNumber: 1

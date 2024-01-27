@@ -633,10 +633,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dialogs:
-  - Hi~I am you,and you are the guardian of king's laughter
-  - You should hit the right thing to the king's mouth
-  - Maybe it's a teeth,or maybe it's a candy!
-  - You know which one you should hit,right?
+  - OH!WAIT!
+  - it seemed APPEARED SOME...WALLS?
   dialog_text: {fileID: 2061749419}
 --- !u!4 &2105730197
 Transform:
