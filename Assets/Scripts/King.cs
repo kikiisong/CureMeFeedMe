@@ -49,9 +49,15 @@ public class King : MonoBehaviour
     public void SetBadToothNumber(int number)
     {
         badToothIndexList.Clear();
-        for(int i = 0; i < number; i++)
+        for(int i = 0; i < ToothList.Count; i++)
         {
             badToothIndexList.Add(i);
+        }
+
+        for (int i = 0; i < ToothList.Count - number; i++)
+        {
+            var index = UnityEngine.Random.Range(0, badToothIndexList.Count);
+            badToothIndexList.RemoveAt(index);
         }
 
         for (int i = 0; i < ToothList.Count; i++)
