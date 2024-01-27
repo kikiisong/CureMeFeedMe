@@ -62,6 +62,15 @@ public class Player : MonoBehaviour
         {
             PlayerAnimator.Play("run");
         }
+
+        if(h < 0)
+        {
+            PlayerAnimator.transform.localScale = Vector3.one;
+        }
+        else if (h > 0)
+        {
+            PlayerAnimator.transform.localScale = new Vector3(-1, 1, 1);
+        }
     }
 
     //private void OnCollisionExit2D(Collision2D collision)

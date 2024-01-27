@@ -100,7 +100,7 @@ public class GameController : MonoBehaviour
 
         //initial score
         //testing; should be 0
-        current_score = 15;
+        current_score = (int)currentLevelConfig.InitialScore;
     }
 
     // Update is called once per frame
