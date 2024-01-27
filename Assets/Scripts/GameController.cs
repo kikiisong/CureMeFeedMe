@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
 
 public class Target
@@ -62,7 +63,7 @@ public class GameController : MonoBehaviour
         currentLevelConfig = LevelConfigList[currentLevel];
         var target = new Target(currentLevelConfig.TargetFoodType, currentLevelConfig.TargetFoodNumber);
         targetList.Add(target);
-        
+
         var asset = FoodAssetList.Find(x => x.Type == TargetFoodType);
         Img.sprite = asset.Sp;
         Number.text = $"x{currentLevelConfig.TargetFoodNumber}";
@@ -72,7 +73,9 @@ public class GameController : MonoBehaviour
             foodMap[ele.Type] = 0;
         }
 
-        current_score = 30;
+        //initial score
+        //testing; should be 0
+        current_score = 15;
     }
 
     // Update is called once per frame
@@ -82,11 +85,6 @@ public class GameController : MonoBehaviour
         {
             SceneManager.LoadScene("Success_lv1");
             Debug.Log("==========================>½áÊøÁË");
-        }
-        else if(current_score == 0)
-        {
-            //can be moved to scorekeeping function
-            SceneManager.LoadScene("Fail_lv1");
         }
         else 
         {
@@ -126,6 +124,45 @@ public class GameController : MonoBehaviour
         if(foodMap.ContainsKey(type)){
             foodMap[type]--;
         }
+    }
+
+    public void EatFood(FoodType type)
+    {
+        if (foodMap.ContainsKey(type))
+        {
+            foodMap[type]--;
+        }
+
+        //I see the type of golden teech is now teeth but golden teeth is also an option for type
+        //Q: will this work if type could be either teeth or golden teeth?
+        if(type == TargetFoodType)
+        {
+            Scored();
+            targetList[0].Number--;
+            Number.text = $"x{targetList[0].Number}";
+        }
+        else
+        {
+            LostPoint();
+        }
+    }
+
+    public void Scored()
+    {
+        current_score++;
+        if(current_score >= 30)
+            SceneManager.LoadScene("Success_lv1");
+
+    }
+
+    public void LostPoint()
+    {
+        //current_score--;
+        if(current_score <= 0)
+        {
+            SceneManager.LoadScene("Fail_lv1");
+        }
+
     }
 
     public Vector3 GetRandomWanderPoint()

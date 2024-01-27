@@ -27,7 +27,7 @@ public class King : MonoBehaviour
             //score or king reacts
 
             
-            GameController.Instance.DestroyFood(foodObj.foodType);
+            GameController.Instance.EatFood(foodObj.foodType);
         }
     }
 }
