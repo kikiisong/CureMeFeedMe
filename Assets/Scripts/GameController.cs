@@ -92,7 +92,7 @@ public class GameController : MonoBehaviour
         TargetText.text = TargetFoodType.ToString() + "!";
         foreach(var ele in currentLevelConfig.FoodList)
         {
-            timeCountList.Add(Random.Range(ele.RefreshIntervalLower, ele.RefreshIntervalUpper));
+            timeCountList.Add(ele.StartDelay);
             foodMap[ele.Type] = 0;
         }
 
