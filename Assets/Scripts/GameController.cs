@@ -88,7 +88,7 @@ public class GameController : MonoBehaviour
         laugh_bar.total_score = currentLevelConfig.TotalScore;
 
 
-        var asset = FoodAssetList.Find(x => x.Type == TargetFoodType);
+        //var asset = FoodAssetList.Find(x => x.Type == TargetFoodType);
         //Img.sprite = asset.Sp;
         //Number.text = $"x{currentLevelConfig.TargetFoodNumber}";
         TargetText.text = TargetFoodType.ToString() + "!";
@@ -110,11 +110,12 @@ public class GameController : MonoBehaviour
   
             if(TargetFoodNumber == 0)
             {
-                current_target=nextTarget();
-                var asset = FoodAssetList.Find(x => x.Type == TargetFoodType);
+                //current_target=nextTarget();
+                //var asset = FoodAssetList.Find(x => x.Type == TargetFoodType);
                 //Img.sprite = asset.Sp;
                 //Number.text = $"x{TargetFoodNumber}";
-                TargetText.text= TargetFoodType.ToString() + "!";
+                switchTarget();
+                
             }
         
 
@@ -134,6 +135,11 @@ public class GameController : MonoBehaviour
                     {
                         var asset = FoodAssetList.Find(x => x.Type == levelFoodConfig.Type);
                         var go = Instantiate(asset.Prefab);
+                        FoodObject foodObj = go.GetComponent<FoodObject>();
+                        if(foodObj != null) 
+                        {
+                            ResetFoodSpeed(foodObj);
+                        }
 
                         float which_area = Random.Range(0f, 100f);
                         if(which_area <= 10)
@@ -166,6 +172,33 @@ public class GameController : MonoBehaviour
             return new Target(FoodType.Teeth, Random.Range(min_teeth_fall,max_teeth_fall+1));
         }
     }
+
+    public void switchTarget()
+    {
+        current_target = nextTarget();
+
+        FoodObject[] allFoodInScene = FindObjectsOfType<FoodObject>();
+        foreach(FoodObject food in allFoodInScene)
+        {
+            ResetFoodSpeed(food);
+        }
+        TargetText.text = TargetFoodType.ToString() + "!";
+    }
+
+    public void ResetFoodSpeed(FoodObject food)
+    {
+        if (CheckTargetFood(food.foodType))
+        {
+            food.moveSpeed = currentLevelConfig.TargetMoveSpeed;
+            food.hitspeed = currentLevelConfig.TargetHitSpeed;
+        }
+        else
+        {
+            food.moveSpeed = currentLevelConfig.NonTargetMoveSpeed;
+            food.hitspeed = currentLevelConfig.NonTargetHitSpeed;
+        }
+    }
+
     public void DestroyFood(FoodType type)
     {
         if(foodMap.ContainsKey(type)){
