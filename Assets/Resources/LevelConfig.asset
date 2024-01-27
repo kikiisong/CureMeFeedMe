@@ -12,19 +12,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fe4d9f2325303f4c908b05febfd89b8, type: 3}
   m_Name: LevelConfig
   m_EditorClassIdentifier: 
-  TargetFoodType: 0
+  TargetFoodType: 1
   TargetFoodNumber: 3
-  InitialScore: 30
-  TotalScore: 100
-  TargetHitSpeed: 3
-  TargetMoveSpeed: 3
-  NonTargetHitSpeed: 3
-  NonTargetMoveSpeed: 3
+  InitialScore: 4
+  TotalScore: 10
+  TargetHitSpeed: 7
+  TargetMoveSpeed: 1
+  NonTargetHitSpeed: 15
+  NonTargetMoveSpeed: 2
   FoodList:
   - Type: 1
-    RefreshIntervalLower: 1
-    RefreshIntervalUpper: 3
+    RefreshIntervalLower: 3
+    RefreshIntervalUpper: 7
     RefreshNumLower: 1
-    RefreshNumUpper: 2
-    MaxNumber: 5
+    RefreshNumUpper: 1
+    MaxNumber: 2
+    StartDelay: 0
+  - Type: 0
+    RefreshIntervalLower: 5
+    RefreshIntervalUpper: 8
+    RefreshNumLower: 1
+    RefreshNumUpper: 1
+    MaxNumber: 2
+    StartDelay: 5
+  - Type: 2
+    RefreshIntervalLower: 7
+    RefreshIntervalUpper: 10
+    RefreshNumLower: 1
+    RefreshNumUpper: 1
+    MaxNumber: 1
     StartDelay: 3
