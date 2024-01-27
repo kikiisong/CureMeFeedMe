@@ -43,6 +43,9 @@ public class GameController : MonoBehaviour
     //king
     public King king;
 
+    //laugh bar
+    public LaughBar laugh_bar;
+
     private LevelConfig currentLevelConfig;
     public FoodType TargetFoodType
     {
@@ -165,6 +168,7 @@ public class GameController : MonoBehaviour
     public void Scored()
     {
         current_score++;
+        laugh_bar.calculateLength(current_score);
         if(current_score >= 30)
             SceneManager.LoadScene("Success_lv1");
 
@@ -173,7 +177,8 @@ public class GameController : MonoBehaviour
     public void LostPoint()
     {
         current_score--;
-        if(current_score <= 0)
+        laugh_bar.calculateLength(current_score);
+        if (current_score <= 0)
         {
             SceneManager.LoadScene("Fail_lv1");
         }

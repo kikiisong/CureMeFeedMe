@@ -536,10 +536,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: bar_laugh
       objectReference: {fileID: 0}
+    - target: {fileID: 6225091730642508853, guid: f212d56f6fb044b49a1c05ecd5c3fac7, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -200.00098
+      objectReference: {fileID: 0}
+    - target: {fileID: 6225091730642508853, guid: f212d56f6fb044b49a1c05ecd5c3fac7, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -99.99951
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6225091729407363433, guid: f212d56f6fb044b49a1c05ecd5c3fac7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1095883279}
   m_SourcePrefab: {fileID: 100100000, guid: f212d56f6fb044b49a1c05ecd5c3fac7, type: 3}
 --- !u!224 &386398269 stripped
 RectTransform:
@@ -1229,6 +1240,28 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 7
+--- !u!1 &1095883278 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6225091729407363433, guid: f212d56f6fb044b49a1c05ecd5c3fac7, type: 3}
+  m_PrefabInstance: {fileID: 386398268}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1095883279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1095883278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d60b7d0bb9ac1f0468ecce2da85e574d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initial_score: 15
+  total_score: 30
+  target_length: 0
+  bar_rect: {fileID: 1486006100}
+  change_speed: 2
 --- !u!1 &1104805605
 GameObject:
   m_ObjectHideFlags: 0
@@ -1651,6 +1684,7 @@ MonoBehaviour:
   num_sweets_subsequent_teeth_fall: 3
   current_score: 0
   king: {fileID: 825144734}
+  laugh_bar: {fileID: 1095883279}
 --- !u!1 &1416044552
 GameObject:
   m_ObjectHideFlags: 0
@@ -1728,6 +1762,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1416044552}
   m_CullTransparentMesh: 1
+--- !u!224 &1486006100 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 6225091730642508853, guid: f212d56f6fb044b49a1c05ecd5c3fac7, type: 3}
+  m_PrefabInstance: {fileID: 386398268}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1577518709
 GameObject:
   m_ObjectHideFlags: 0
