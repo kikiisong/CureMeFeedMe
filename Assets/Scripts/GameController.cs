@@ -25,6 +25,7 @@ public class GameController : MonoBehaviour
     public Rect SpawnArea;
     public List<Transform> WanderPoints;
     public Player PlayerController;
+    public CameraController CameraCtrl;
     public Image Img;
     public Text Number;
     public List<LevelConfig> LevelConfigList;

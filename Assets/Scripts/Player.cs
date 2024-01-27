@@ -45,6 +45,7 @@ public class Player : MonoBehaviour
             {
                 targetObject.GetComponent<FoodObject>().isHitted = true;
                 targetObject.GetComponent<FoodObject>().movingDir = hitDir;
+                GameController.Instance.CameraCtrl.Shake(5, 1);
             }
         }
 

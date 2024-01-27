@@ -4,9 +4,10 @@ using UnityEngine;
 
 public class King : MonoBehaviour
 {
-    // Start is called before the first frame update
     public bool need_teeth;
     public int missing_teeth;
+    public Animator KingAnimator;
+    // Start is called before the first frame update
     void Start()
     {
         need_teeth = true;
