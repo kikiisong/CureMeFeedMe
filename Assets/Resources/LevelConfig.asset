@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: LevelConfig
   m_EditorClassIdentifier: 
   TargetFoodType: 1
-  TargetFoodNumber: 8
+  TargetFoodNumber: 2
   FoodList:
   - Type: 0
     RefreshIntervalLower: 1

@@ -851,6 +851,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37025409f43d1f44185b808a37849764, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  need_teeth: 0
+  missing_teeth: 0
 --- !u!70 &825144735
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -1643,6 +1645,12 @@ MonoBehaviour:
   - Type: 2
     Sp: {fileID: 21300000, guid: ce9b5ab12c0cf744fb89171e4cece40e, type: 3}
     Prefab: {fileID: 8705871936456466637, guid: 791d2d7b41bc13f428d57c63e818257e, type: 3}
+  max_teeth_fall: 3
+  min_teeth_fall: 1
+  num_sweets_to_teeth_fall: 5
+  num_sweets_subsequent_teeth_fall: 3
+  current_score: 0
+  king: {fileID: 825144734}
 --- !u!1 &1416044552
 GameObject:
   m_ObjectHideFlags: 0

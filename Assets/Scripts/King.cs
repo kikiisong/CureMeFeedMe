@@ -5,9 +5,11 @@ using UnityEngine;
 public class King : MonoBehaviour
 {
     // Start is called before the first frame update
+    public bool need_teeth;
+    public int missing_teeth;
     void Start()
     {
-        
+        need_teeth = true;
     }
 
     // Update is called once per frame

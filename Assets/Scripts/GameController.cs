@@ -30,24 +30,33 @@ public class GameController : MonoBehaviour
     public List<LevelConfig> LevelConfigList;
     public List<FoodAsset> FoodAssetList;
 
+    //settings
+    public int max_teeth_fall = 3;
+    public int min_teeth_fall = 1;
+    public int num_sweets_to_teeth_fall = 5;
+    public int num_sweets_subsequent_teeth_fall = 3;
+
     //scorekeeping
     public int current_score;
+
+    //king
+    public King king;
 
     private LevelConfig currentLevelConfig;
     public FoodType TargetFoodType
     {
-        get { return targetList[0].Type; }
+        get { return current_target.Type; }
     }
 
     public int TargetFoodNumber
     {
-        get { return targetList[0].Number; }
+        get { return current_target.Number; }
     }
 
     private int currentLevel = 0;
     private List<float> timeCountList = new List<float>();
     private Dictionary<FoodType, int> foodMap = new Dictionary<FoodType, int>();
-    private List<Target> targetList = new List<Target>();
+    private Target current_target;
 
     void Awake()
     {
@@ -61,8 +70,8 @@ public class GameController : MonoBehaviour
         timeCountList.Clear();
 
         currentLevelConfig = LevelConfigList[currentLevel];
-        var target = new Target(currentLevelConfig.TargetFoodType, currentLevelConfig.TargetFoodNumber);
-        targetList.Add(target);
+        current_target= new Target(currentLevelConfig.TargetFoodType, currentLevelConfig.TargetFoodNumber);
+    
 
         var asset = FoodAssetList.Find(x => x.Type == TargetFoodType);
         Img.sprite = asset.Sp;
@@ -81,21 +90,15 @@ public class GameController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(targetList.Count == 0)
-        {
-            SceneManager.LoadScene("Success_lv1");
-            Debug.Log("==========================>½áÊøÁË");
-        }
-        else 
-        {
+  
             if(TargetFoodNumber == 0)
             {
-                targetList.RemoveAt(0);
+                current_target=nextTarget();
                 var asset = FoodAssetList.Find(x => x.Type == TargetFoodType);
                 Img.sprite = asset.Sp;
                 Number.text = $"x{TargetFoodNumber}";
             }
-        }
+        
 
         for(int i = 0; i < currentLevelConfig.FoodList.Count; i++)
         {
@@ -119,6 +122,17 @@ public class GameController : MonoBehaviour
         }
     }
 
+    public Target nextTarget()
+    {
+        if(TargetFoodType == FoodType.Teeth)
+        {
+            return new Target(FoodType.Suger, num_sweets_to_teeth_fall);
+        }
+        else
+        {
+            return new Target(FoodType.Teeth, Random.Range(min_teeth_fall,max_teeth_fall+1));
+        }
+    }
     public void DestroyFood(FoodType type)
     {
         if(foodMap.ContainsKey(type)){
@@ -138,8 +152,8 @@ public class GameController : MonoBehaviour
         if(type == TargetFoodType)
         {
             Scored();
-            targetList[0].Number--;
-            Number.text = $"x{targetList[0].Number}";
+            current_target.Number-- ;
+            Number.text = $"x{current_target.Number}";
         }
         else
         {
@@ -157,7 +171,7 @@ public class GameController : MonoBehaviour
 
     public void LostPoint()
     {
-        //current_score--;
+        current_score--;
         if(current_score <= 0)
         {
             SceneManager.LoadScene("Fail_lv1");
