@@ -1759,7 +1759,6 @@ MonoBehaviour:
   TargetText: {fileID: 1228218006}
   LevelConfigList:
   - {fileID: 11400000, guid: 2e8380b20a44bf2498d030f7b59fcd23, type: 2}
-  - {fileID: 11400000, guid: 2e8380b20a44bf2498d030f7b59fcd23, type: 2}
   FoodAssetList:
   - Type: 0
     Sp: {fileID: 21300000, guid: c7072058971502c4693fb45afb848e22, type: 3}
