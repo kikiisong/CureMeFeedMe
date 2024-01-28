@@ -30,6 +30,8 @@ public class SceneLoader : MonoBehaviour
 
     public void SuccessNextInMainGameScene()
     {
+        playsound ps = GameObject.Find("bgm").GetComponent<playsound>();
+        ps.play();
         string scene_name = SceneManager.GetActiveScene().name;
         if (scene_name.Contains("GameScene_lv1"))
         {
