@@ -20,6 +20,7 @@ public class FoodObject : MonoBehaviour
     public bool isfrozen;
     public Vector2 movingDir;
     public float hitspeed = 5.0f;
+    public float originHitSpeed = 5.0f;
     public FoodType foodType;
     public float moveSpeed = 5.0f;
     public string hittedAnimationName;
@@ -37,6 +38,11 @@ public class FoodObject : MonoBehaviour
         wanderTargetPos = transform.position;
     }
 
+    public void ResetHitSpeed()
+    {
+        hitspeed = originHitSpeed;
+    }
+
     // Update is called once per frame
     protected void Update()
     {
@@ -49,23 +55,19 @@ public class FoodObject : MonoBehaviour
                     var x = movingDir.x;
                     var y = movingDir.y;
                     var position = transform.position;
-                    bool isBounced = false;
                     if (Math.Abs(position.x) > 16.5)
                     {
                         transform.position = new Vector3(x < 0 ? -16.49f : 16.49f, position.y, position.z);
                         x = -x;
-                        isBounced = true;
                     }
                     if (Math.Abs(position.y) > 8.5)
                     {
                         transform.position = new Vector3(position.x , y < 0 ? -8.49f : 8.49f, position.z);
                         y = -y;
-                        isBounced = true;
                     }
-                    if (isBounced)
-                    { 
-                        hitspeed -= GameController.Instance.Deceleration;
-                    }
+
+                    hitspeed -= GameController.Instance.Deceleration * Time.deltaTime;
+                    
                     movingDir = new Vector2(x, y);
                     if(hitspeed > 0)
                         transform.position += new Vector3(movingDir.x, movingDir.y, 0) * hitspeed * Time.deltaTime;

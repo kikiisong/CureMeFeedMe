@@ -222,11 +222,14 @@ public class GameController : MonoBehaviour
         {
             food.moveSpeed = currentLevelConfig.TargetMoveSpeed;
             food.hitspeed = currentLevelConfig.TargetHitSpeed;
+            food.originHitSpeed = currentLevelConfig.TargetHitSpeed;
+
         }
         else
         {
             food.moveSpeed = currentLevelConfig.NonTargetMoveSpeed;
             food.hitspeed = currentLevelConfig.NonTargetHitSpeed;
+            food.originHitSpeed = currentLevelConfig.NonTargetHitSpeed;
         }
     }
 
