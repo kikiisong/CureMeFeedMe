@@ -30,7 +30,7 @@ public class Teeth : MonoBehaviour
     public TeethColorType TeethColor { get { return color; } }
 
     // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         good = transform.Find("good").gameObject;
         bad = transform.Find("bad").gameObject;
@@ -59,7 +59,7 @@ public class Teeth : MonoBehaviour
         transform.position = originalPos;
         gameObject.SetActive(true);
         var render = bad.GetComponent<SpriteRenderer>();
-        render.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+        if (render != null) render.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
 
         if(state == TeethStateType.Good)
         {
