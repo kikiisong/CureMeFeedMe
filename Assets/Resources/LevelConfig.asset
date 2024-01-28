@@ -16,21 +16,21 @@ MonoBehaviour:
   TargetFoodNumber: 2
   InitialScore: 5
   TotalScore: 10
-  TargetHitSpeed: 5
+  TargetHitSpeed: 7
   TargetMoveSpeed: 1
   NonTargetHitSpeed: 15
   NonTargetMoveSpeed: 1
   FoodList:
   - Type: 1
     RefreshIntervalLower: 3
-    RefreshIntervalUpper: 7
+    RefreshIntervalUpper: 6
     RefreshNumLower: 1
     RefreshNumUpper: 1
     MaxNumber: 2
     StartDelay: 0
   - Type: 0
-    RefreshIntervalLower: 5
-    RefreshIntervalUpper: 8
+    RefreshIntervalLower: 3
+    RefreshIntervalUpper: 6
     RefreshNumLower: 1
     RefreshNumUpper: 1
     MaxNumber: 2

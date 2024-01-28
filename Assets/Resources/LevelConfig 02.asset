@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TargetFoodType: 1
   TargetFoodNumber: 3
-  InitialScore: 8
+  InitialScore: 10
   TotalScore: 20
-  TargetHitSpeed: 5
-  TargetMoveSpeed: 1
+  TargetHitSpeed: 10
+  TargetMoveSpeed: 2
   NonTargetHitSpeed: 15
   NonTargetMoveSpeed: 2
   FoodList:
@@ -26,17 +26,17 @@ MonoBehaviour:
     RefreshIntervalUpper: 5
     RefreshNumLower: 1
     RefreshNumUpper: 1
-    MaxNumber: 2
-    StartDelay: 0
+    MaxNumber: 3
+    StartDelay: 3
   - Type: 0
-    RefreshIntervalLower: 3
+    RefreshIntervalLower: 2
     RefreshIntervalUpper: 5
     RefreshNumLower: 1
     RefreshNumUpper: 1
-    MaxNumber: 4
-    StartDelay: 3
+    MaxNumber: 5
+    StartDelay: 0
   - Type: 2
-    RefreshIntervalLower: 5
+    RefreshIntervalLower: 7
     RefreshIntervalUpper: 10
     RefreshNumLower: 1
     RefreshNumUpper: 1
