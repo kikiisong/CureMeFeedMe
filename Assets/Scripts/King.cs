@@ -25,6 +25,7 @@ public class King : MonoBehaviour
     public AudioClip[] soundSamples3;//gold teeth
     public AudioClip[] soundSamples4;//teeth
     private AudioSource audioSource;
+    private Coroutine setToothStateCoroutine;
     private void Awake()
     {
         SonicWaveGo.SetActive(false);
@@ -70,6 +71,20 @@ public class King : MonoBehaviour
             badToothIndexList.RemoveAt(index);
         }
 
+        if (setToothStateCoroutine != null)
+        {
+            StopCoroutine(setToothStateCoroutine);
+        }
+        setToothStateCoroutine = StartCoroutine(SetToothState(isImmediate));
+    }
+
+    IEnumerator SetToothState(bool isImmediate = false)
+    {
+        if (!isImmediate)
+        {
+            KingAnimator.Play("ouch");
+            yield return new WaitForSeconds(1f);
+        }
         for (int i = 0; i < ToothList.Count; i++)
         {
             var tooth = ToothList[i].Tooth;
@@ -78,7 +93,7 @@ public class King : MonoBehaviour
                 foreach (var item in tooth)
                 {
                     var teeth = item.GetComponent<Teeth>();
-                    if(teeth != null)
+                    if (teeth != null)
                     {
                         teeth.ChangeState(TeethStateType.Bad, isImmediate);
                     }
