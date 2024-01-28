@@ -21,4 +21,30 @@ public class SceneLoader : MonoBehaviour
     {
         SceneManager.LoadScene(sceneName);
     }
+
+    public void SuccessNextInMainGameScene()
+    {
+        string scene_name = SceneManager.GetActiveScene().name;
+        if (scene_name.Equals("GameScene_lv1"))
+        {
+            SceneManager.LoadScene("GameScene_lv2");
+        }else if(scene_name.Equals("GameScene_lv2"))
+        {
+            SceneManager.LoadScene("DialogIntro_2");
+        }
+    }
+
+    public void FailRestartInMainGameScene()
+    {
+        string scene_name = SceneManager.GetActiveScene().name;
+        if (!scene_name.Contains("restart"))
+        {
+            SceneManager.LoadScene(scene_name+"_restart");
+        }
+        if (scene_name.Contains("restart"))
+        {
+            string[] temp = scene_name.Split('_');
+            SceneManager.LoadScene(temp[0] + "_" + temp[1]);
+        }
+    }
 }

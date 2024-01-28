@@ -2603,6 +2603,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1104805609}
     m_Modifications:
+    - target: {fileID: 1485549157385867380, guid: f8f436cdd3c196f4e8eb4384a000cec4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1485549157385867380, guid: f8f436cdd3c196f4e8eb4384a000cec4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1485549157385867380, guid: f8f436cdd3c196f4e8eb4384a000cec4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 571890009}
+    - target: {fileID: 1485549157385867380, guid: f8f436cdd3c196f4e8eb4384a000cec4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1485549157385867380, guid: f8f436cdd3c196f4e8eb4384a000cec4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LoadScene
+      objectReference: {fileID: 0}
+    - target: {fileID: 1485549157385867380, guid: f8f436cdd3c196f4e8eb4384a000cec4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SceneLoader, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1485549157385867380, guid: f8f436cdd3c196f4e8eb4384a000cec4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: StartScene
+      objectReference: {fileID: 0}
+    - target: {fileID: 1485549157385867380, guid: f8f436cdd3c196f4e8eb4384a000cec4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 2152093234483518660, guid: f8f436cdd3c196f4e8eb4384a000cec4, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -2691,13 +2723,21 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6038946219407312168, guid: f8f436cdd3c196f4e8eb4384a000cec4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8646462109074857811, guid: f8f436cdd3c196f4e8eb4384a000cec4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8646462109074857811, guid: f8f436cdd3c196f4e8eb4384a000cec4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 571890009}
     - target: {fileID: 8646462109074857811, guid: f8f436cdd3c196f4e8eb4384a000cec4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: LoadScene
+      value: SuccessNextInMainGameScene
       objectReference: {fileID: 0}
     - target: {fileID: 8646462109074857811, guid: f8f436cdd3c196f4e8eb4384a000cec4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
@@ -3043,7 +3083,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2224492596349338305, guid: e3816bcf334c0f449889fc6431d03294, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2224492596349338305, guid: e3816bcf334c0f449889fc6431d03294, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -3051,7 +3091,7 @@ PrefabInstance:
       objectReference: {fileID: 571890009}
     - target: {fileID: 2224492596349338305, guid: e3816bcf334c0f449889fc6431d03294, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: LoadScene
+      value: FailRestartInMainGameScene
       objectReference: {fileID: 0}
     - target: {fileID: 2224492596349338305, guid: e3816bcf334c0f449889fc6431d03294, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
