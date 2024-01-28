@@ -30,6 +30,9 @@ public class GameController : MonoBehaviour
     public List<Transform> WanderPoints;
     public Player PlayerController;
     public CameraController CameraCtrl;
+    public ShakeEffect KingShakeEffect;
+    public ShakeEffect BubbleShakeEffect;
+    public float ShakeTime = 0.04f;
     //public Image Img;
     //public Text Number;
     public Text TargetText;
@@ -324,5 +327,12 @@ public class GameController : MonoBehaviour
         guide.SetActive(false);
         isfrozen = false;
         level_title.SetActive(true);
+    }
+
+    public void Shake()
+    {
+        CameraCtrl.StartShake(0.5f, 0.5f, 0f, ShakeTime, 5, 2);
+        KingShakeEffect.StartShake(0.5f, 0.5f, 0f, ShakeTime, 5, 2);
+        BubbleShakeEffect.StartShake(10f, 10f, 0f, ShakeTime, 5, 2);
     }
 }

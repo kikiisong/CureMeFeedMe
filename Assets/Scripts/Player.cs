@@ -57,7 +57,7 @@ public class Player : MonoBehaviour
                     foodObj.ResetHitSpeed();
                     foodObj.movingDir = hitDir;
                 }
-                GameController.Instance.CameraCtrl.StartShake(0.5f, 0.5f, 0f, 0.04f, 5, 2);
+                GameController.Instance.Shake();
             }
             else
             {

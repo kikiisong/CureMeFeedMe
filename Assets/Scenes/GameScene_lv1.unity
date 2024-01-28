@@ -1567,7 +1567,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8857635050969661810, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 83
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8857635050969661810, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -1576,8 +1576,57 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1174552682499733349, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 835465596}
   m_SourcePrefab: {fileID: 100100000, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
+--- !u!1 &835465595 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1174552682499733349, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
+  m_PrefabInstance: {fileID: 835465594}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &835465596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 835465595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6409dd74474d834db6cf145e8c58889, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shakeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  MaxTime: 0.5
+  MaxTrans: {x: 0, y: 0, z: 0}
+  minMul: 0.5
+  shakeTimes: 0
+  shakeMul: 0
 --- !u!1 &872320897
 GameObject:
   m_ObjectHideFlags: 0
@@ -2729,6 +2778,9 @@ MonoBehaviour:
   - {fileID: 478735643}
   PlayerController: {fileID: 1158520884}
   CameraCtrl: {fileID: 1955640274}
+  KingShakeEffect: {fileID: 4219445931588088241}
+  BubbleShakeEffect: {fileID: 835465596}
+  ShakeTime: 0.04
   TargetText: {fileID: 1228218006}
   LevelConfigList:
   - {fileID: 11400000, guid: 2e8380b20a44bf2498d030f7b59fcd23, type: 2}
@@ -3777,6 +3829,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3630185503211988163, guid: 9fa1662394495184b9a725161707e730, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4219445931588088240}
+    - targetCorrespondingSourceObject: {fileID: 3630185503211988163, guid: 9fa1662394495184b9a725161707e730, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4219445931588088241}
   m_SourcePrefab: {fileID: 100100000, guid: 9fa1662394495184b9a725161707e730, type: 3}
 --- !u!1 &4219445931588088239 stripped
 GameObject:
@@ -3879,6 +3934,47 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &4219445931588088241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4219445931588088239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6409dd74474d834db6cf145e8c58889, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shakeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  MaxTime: 0.5
+  MaxTrans: {x: 0, y: 0, z: 0}
+  minMul: 0.5
+  shakeTimes: 0
+  shakeMul: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
