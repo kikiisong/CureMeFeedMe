@@ -50,8 +50,13 @@ public class Player : MonoBehaviour
             {
                 StartCoroutine(HitCoroutine());
                 PlayRandomSound(soundSamples2);
-                targetObject.GetComponent<FoodObject>().isHitted = true;
-                targetObject.GetComponent<FoodObject>().movingDir = hitDir;
+                var foodObj = targetObject.GetComponent<FoodObject>();
+                if(foodObj != null)
+                {
+                    foodObj.isHitted = true;
+                    foodObj.ResetHitSpeed();
+                    foodObj.movingDir = hitDir;
+                }
                 GameController.Instance.CameraCtrl.StartShake(0.5f, 0.5f, 0f, 0.04f, 5, 2);
             }
             else
