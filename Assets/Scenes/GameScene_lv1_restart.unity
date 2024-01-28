@@ -1268,7 +1268,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8857635050969661810, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 83
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8857635050969661810, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -1374,11 +1374,11 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: b5b4356613da3a640aff2db0af36cba0, type: 3}
+  m_audioClip: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 1
+  Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -2062,6 +2062,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 765ea97de1373f94d824d3926074a641, type: 3}
   targetObject: {fileID: 0}
   hitDir: {x: 0, y: 0}
+  HitIcon: {fileID: 0}
 --- !u!95 &1158520885 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 6604122492749379238, guid: 66beb05bc91d03f4d871dbb12322b0cb, type: 3}
@@ -2490,12 +2491,16 @@ MonoBehaviour:
   num_sweets_to_teeth_fall: 5
   num_sweets_subsequent_teeth_fall: 3
   IsBounceOpen: 0
+  Deceleration: 1
   current_score: 0
   success_panel: {fileID: 1356758771}
   failure_panel: {fileID: 1555274479}
+  level_title: {fileID: 0}
   isfrozen: 0
   king: {fileID: 825144734}
   laugh_bar: {fileID: 1095883279}
+  soundSamples: {fileID: 0}
+  guideOn: 0
 --- !u!1 &1356758771 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2152093234483518663, guid: f8f436cdd3c196f4e8eb4384a000cec4, type: 3}
