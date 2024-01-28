@@ -959,7 +959,7 @@ PrefabInstance:
     - target: {fileID: 8391481415173077943, guid: 7ed1131a96ea55d45a9931730b14e0fa, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
-      objectReference: {fileID: 830835240}
+      objectReference: {fileID: 1694733812}
     - target: {fileID: 8391481415173077943, guid: 7ed1131a96ea55d45a9931730b14e0fa, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -974,7 +974,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8391481415173077943, guid: 7ed1131a96ea55d45a9931730b14e0fa, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: play
+      value: StartPlaySound
       objectReference: {fileID: 0}
     - target: {fileID: 8391481415173077943, guid: 7ed1131a96ea55d45a9931730b14e0fa, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -982,7 +982,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8391481415173077943, guid: 7ed1131a96ea55d45a9931730b14e0fa, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: playsound, Assembly-CSharp
+      value: SceneLoader, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8391481415173077943, guid: 7ed1131a96ea55d45a9931730b14e0fa, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
