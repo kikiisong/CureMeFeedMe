@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class playsound : MonoBehaviour
 {
+    private static playsound instance;
     public AudioClip sound;
     private AudioSource audioSource;
     // Start is called before the first frame update

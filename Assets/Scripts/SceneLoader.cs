@@ -22,6 +22,12 @@ public class SceneLoader : MonoBehaviour
         SceneManager.LoadScene(sceneName);
     }
 
+    public void StartPlaySound()
+    {
+        playsound ps = GameObject.Find("bgm").GetComponent<playsound>();
+        ps.play();
+    }
+
     public void SuccessNextInMainGameScene()
     {
         string scene_name = SceneManager.GetActiveScene().name;
