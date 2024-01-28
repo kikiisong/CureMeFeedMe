@@ -48,11 +48,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   foodAnimator: {fileID: 7300636135846419697}
   isHitted: 0
+  isfrozen: 0
   movingDir: {x: 0, y: 0}
   hitspeed: 5
+  originHitSpeed: 5
   foodType: 1
   moveSpeed: 5
   hittedAnimationName: rotate
+  moveAnimationName: flying
   sonicAttackPushDistance: 5
 --- !u!58 &8728726482406576713
 CircleCollider2D:

@@ -24,6 +24,7 @@ public class FoodObject : MonoBehaviour
     public FoodType foodType;
     public float moveSpeed = 5.0f;
     public string hittedAnimationName;
+    public string moveAnimationName;
     public float sonicAttackPushDistance = 5;
 
     private Vector3 targetPos;
@@ -71,6 +72,11 @@ public class FoodObject : MonoBehaviour
                     movingDir = new Vector2(x, y);
                     if(hitspeed > 0)
                         transform.position += new Vector3(movingDir.x, movingDir.y, 0) * hitspeed * Time.deltaTime;
+                    else
+                    {
+                        isHitted = false;
+                        foodAnimator.Play(moveAnimationName);
+                    }
                 }
                 else
                 {
