@@ -633,12 +633,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dialogs:
-  - A long time ago...tHERE IS A KING...
-  - He ate a lot of candies and lost a lot of teeth
-  - Then he fixed his teeth and went back to candies!
-  - Stupid story,right?
-  - You know what's even more stupid?
-  - I'm the one whoes job is sending teeth and candies to him!
+  - OH!WAIT!
+  - Are those...WALLS?
   dialog_text: {fileID: 2061749419}
 --- !u!4 &2105730197
 Transform:

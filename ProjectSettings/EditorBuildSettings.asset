@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/StartScene.unity
     guid: 9fc0d4010bbf28b4594072e72b8655ab
   - enabled: 1
-    path: Assets/Scenes/DialogIntro.unity
+    path: Assets/Scenes/DialogIntro_2.unity
     guid: eae9797c803a2b34494d20e46201a93e
   - enabled: 1
     path: Assets/Scenes/GameScene_lv1.unity
@@ -23,4 +23,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/GameScene_lv1_restart.unity
     guid: 422c695afe54a2741a7a287837562cb2
+  - enabled: 1
+    path: Assets/Scenes/DialogIntro.unity
+    guid: 962fe31d66e7a97439f2cf394cc41dfa
   m_configObjects: {}

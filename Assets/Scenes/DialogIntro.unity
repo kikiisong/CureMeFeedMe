@@ -319,6 +319,14 @@ PrefabInstance:
       propertyPath: m_Text
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5623696401467388237, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
+      propertyPath: m_FontData.m_BestFit
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5623696401467388237, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
+      propertyPath: m_FontData.m_VerticalOverflow
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8857635050969661810, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -633,8 +641,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dialogs:
-  - OH!WAIT!
-  - it seemed APPEARED SOME...WALLS?
+  - A long time ago...THERE IS A KING...
+  - He ate a lot of candies and lost a lot of teeth
+  - Then he fixed his teeth and went back to candies!
+  - Stupid story,right?
+  - You know what's even more stupid?
+  - I was the one who needs to send him the teeth and candies!
   dialog_text: {fileID: 2061749419}
 --- !u!4 &2105730197
 Transform:
