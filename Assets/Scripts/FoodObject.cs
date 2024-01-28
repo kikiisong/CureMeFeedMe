@@ -42,31 +42,47 @@ public class FoodObject : MonoBehaviour
     {
         if (!isfrozen)
         {
-
-
             if (isHitted)
             {
-                if (Math.Abs(transform.position.x) > 20 || Math.Abs(transform.position.y) > 10)
+                if (GameController.Instance.IsBounceOpen)
                 {
-                    if (GameController.Instance.IsBounceOpen)
+                    var x = movingDir.x;
+                    var y = movingDir.y;
+                    var position = transform.position;
+                    bool isBounced = false;
+                    if (Math.Abs(position.x) > 16.5)
                     {
-                        var x = movingDir.x;
-                        var y = movingDir.y;
-                        if (Math.Abs(transform.position.x) > 20) x = -x;
-                        if (Math.Abs(transform.position.y) > 10) y = -y;
-                        movingDir = new Vector2(x, y);
-                        transform.position += new Vector3(movingDir.x, movingDir.y, 0) * hitspeed * Time.deltaTime;
+                        transform.position = new Vector3(x < 0 ? -16.49f : 16.49f, position.y, position.z);
+                        x = -x;
+                        isBounced = true;
                     }
-                    else
+                    if (Math.Abs(position.y) > 8.5)
+                    {
+                        transform.position = new Vector3(position.x , y < 0 ? -8.49f : 8.49f, position.z);
+                        y = -y;
+                        isBounced = true;
+                    }
+                    if (isBounced)
+                    { 
+                        hitspeed -= GameController.Instance.Deceleration;
+                    }
+                    movingDir = new Vector2(x, y);
+                    if(hitspeed > 0)
+                        transform.position += new Vector3(movingDir.x, movingDir.y, 0) * hitspeed * Time.deltaTime;
+                }
+                else
+                {
+                    if (Math.Abs(transform.position.x) > 20 || Math.Abs(transform.position.y) > 10)
                     {
                         Destroy(gameObject);
                         GameController.Instance.DestroyFood(foodType);
                     }
+                    else
+                    {
+                        transform.position += new Vector3(movingDir.x, movingDir.y, 0) * hitspeed * Time.deltaTime;
+                    }
                 }
-                else
-                {
-                    transform.position += new Vector3(movingDir.x, movingDir.y, 0) * hitspeed * Time.deltaTime;
-                }
+
                 if (foodAnimator != null) foodAnimator.Play(hittedAnimationName);
             }
             else

@@ -42,6 +42,7 @@ public class GameController : MonoBehaviour
     public int num_sweets_to_teeth_fall = 5;
     public int num_sweets_subsequent_teeth_fall = 3;
     public bool IsBounceOpen = false;
+    public float Deceleration = 1;
 
     //scorekeeping
     public int current_score;
