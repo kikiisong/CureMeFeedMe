@@ -235,6 +235,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: talk
       objectReference: {fileID: 0}
+    - target: {fileID: 4913960502403865909, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
+      propertyPath: m_HorizontalFit
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4985345951527890411, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -327,6 +331,22 @@ PrefabInstance:
       propertyPath: m_FontData.m_VerticalOverflow
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8057121305099038038, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
+      propertyPath: m_Padding.m_Left
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 8057121305099038038, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
+      propertyPath: m_ChildScaleWidth
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8057121305099038038, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
+      propertyPath: m_Padding.m_Right
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 8057121305099038038, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
+      propertyPath: m_ChildControlWidth
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8857635050969661810, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -345,7 +365,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8857635050969661810, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 83
+      value: 74.5
       objectReference: {fileID: 0}
     - target: {fileID: 8857635050969661810, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -356,11 +376,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
---- !u!224 &711360896 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 4985345951527890411, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
-  m_PrefabInstance: {fileID: 711360895}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1013658373
 GameObject:
   m_ObjectHideFlags: 0
@@ -592,7 +607,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 711360896}
+  - {fileID: 4985345950821575828}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -600,17 +615,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!114 &2061749419 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5623696401467388237, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
-  m_PrefabInstance: {fileID: 711360895}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &2105730195
 GameObject:
   m_ObjectHideFlags: 0
@@ -647,7 +651,7 @@ MonoBehaviour:
   - Stupid story,right?
   - You know what's even more stupid?
   - I was the one who needs to send him the teeth and candies!
-  dialog_text: {fileID: 2061749419}
+  dialog_text: {fileID: 5623696401842942002}
 --- !u!4 &2105730197
 Transform:
   m_ObjectHideFlags: 0
@@ -663,6 +667,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!224 &4985345950821575828 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4985345951527890411, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
+  m_PrefabInstance: {fileID: 711360895}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5623696401842942002 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5623696401467388237, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
+  m_PrefabInstance: {fileID: 711360895}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
