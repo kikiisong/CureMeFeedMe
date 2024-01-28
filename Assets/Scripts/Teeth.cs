@@ -6,6 +6,7 @@ public enum TeethStateType
 {
     Good,
     Bad,
+    Drop,
 }
 
 public enum TeethColorType
@@ -16,12 +17,14 @@ public enum TeethColorType
 
 public class Teeth : MonoBehaviour
 {
-
+    private float DropSpeed = 8;
+    private float DropEndpointY = -20;
     private GameObject good;
     private GameObject bad;
     private TeethStateType state;
     private TeethColorType color;
-    private Coroutine hideCoroutine;
+    private Vector3 originalPos;
+
 
     public TeethStateType TeethState { get { return state; } }
     public TeethColorType TeethColor { get { return color; } }
@@ -31,16 +34,32 @@ public class Teeth : MonoBehaviour
     {
         good = transform.Find("good").gameObject;
         bad = transform.Find("bad").gameObject;
+        originalPos = transform.position;
+    }
+
+    private void Update()
+    {
+        if(state == TeethStateType.Drop)
+        {
+            if(Mathf.Abs(transform.localPosition.y - DropEndpointY) > 0.1f)
+            {
+                transform.position = new Vector3(transform.position.x, transform.position.y - 1 * DropSpeed * Time.deltaTime, transform.position.z);
+            }
+            else
+            {
+                state = TeethStateType.Bad;
+                gameObject.SetActive(false);
+            }
+        }
     }
 
     public void ChangeState(TeethStateType state, bool isImmediate = false)
     {
         this.state = state;
-
-        if(hideCoroutine != null)
-        {
-            StopCoroutine(hideCoroutine);
-        }
+        transform.position = originalPos;
+        gameObject.SetActive(true);
+        var render = bad.GetComponent<SpriteRenderer>();
+        render.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
 
         if(state == TeethStateType.Good)
         {
@@ -49,24 +68,19 @@ public class Teeth : MonoBehaviour
         }
         else
         {
-            good.gameObject.SetActive(false);
             if (isImmediate)
             {
-                bad.gameObject.SetActive(false);
+                gameObject.SetActive(false);
             }
             else
             {
+                good.gameObject.SetActive(false);
+                this.state = TeethStateType.Drop;
                 bad.gameObject.SetActive(true);
-                hideCoroutine = StartCoroutine(HideCoroutine());
+                if (render != null)
+                    render.maskInteraction = SpriteMaskInteraction.None;
             }
         }
-    }
-
-    IEnumerator HideCoroutine()
-    {
-        yield return new WaitForSeconds(2f);
-        bad.gameObject.SetActive(false);
-        good.gameObject.SetActive(false);
     }
 
     public void SetColor(TeethColorType color)
