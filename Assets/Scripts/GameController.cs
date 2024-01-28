@@ -84,7 +84,7 @@ public class GameController : MonoBehaviour
     {
         foodMap.Clear();
         timeCountList.Clear();
-        isfrozen = false;
+        isfrozen = true;
 
         currentLevelConfig = LevelConfigList[currentLevel];
         current_target= new Target(currentLevelConfig.TargetFoodType, currentLevelConfig.TargetFoodNumber);
@@ -290,5 +290,12 @@ public class GameController : MonoBehaviour
         if (type == TargetFoodType) return true;
         if (type == FoodType.GoldenTeeth && TargetFoodType == FoodType.Teeth) return true;
         return false;
+    }
+
+    //to close guide
+    public void closeGuide(GameObject guide)
+    {
+        guide.SetActive(false);
+        isfrozen = false;
     }
 }
