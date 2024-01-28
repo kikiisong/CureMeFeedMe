@@ -634,7 +634,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dialogs:
   - OH!WAIT!
-  - Are those...WALLS?
+  - Are those...
+  - WALLS?
   dialog_text: {fileID: 2061749419}
 --- !u!4 &2105730197
 Transform:
