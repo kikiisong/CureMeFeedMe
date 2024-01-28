@@ -19,6 +19,7 @@ public class SceneLoader : MonoBehaviour
 
     public void LoadScene(string sceneName)
     {
+        StartPlaySound();
         SceneManager.LoadScene(sceneName);
     }
 
@@ -30,8 +31,7 @@ public class SceneLoader : MonoBehaviour
 
     public void SuccessNextInMainGameScene()
     {
-        playsound ps = GameObject.Find("bgm").GetComponent<playsound>();
-        ps.play();
+        StartPlaySound();
         string scene_name = SceneManager.GetActiveScene().name;
         if (scene_name.Contains("GameScene_lv1"))
         {
@@ -44,6 +44,7 @@ public class SceneLoader : MonoBehaviour
 
     public void FailRestartInMainGameScene()
     {
+        StartPlaySound();
         string scene_name = SceneManager.GetActiveScene().name;
         if (!scene_name.Contains("restart"))
         {
