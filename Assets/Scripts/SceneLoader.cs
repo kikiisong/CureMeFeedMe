@@ -31,10 +31,10 @@ public class SceneLoader : MonoBehaviour
     public void SuccessNextInMainGameScene()
     {
         string scene_name = SceneManager.GetActiveScene().name;
-        if (scene_name.Equals("GameScene_lv1"))
+        if (scene_name.Contains("GameScene_lv1"))
         {
             SceneManager.LoadScene("GameScene_lv2");
-        }else if(scene_name.Equals("GameScene_lv2"))
+        }else if(scene_name.Contains("GameScene_lv2"))
         {
             SceneManager.LoadScene("DialogIntro_2");
         }
