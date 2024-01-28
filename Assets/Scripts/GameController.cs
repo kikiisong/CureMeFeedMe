@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.SocialPlatforms.Impl;
@@ -49,6 +50,9 @@ public class GameController : MonoBehaviour
     public GameObject success_panel;
     public GameObject failure_panel;
 
+    //level title
+    public GameObject level_title;
+
     //freeze (result display & effect)
     public bool isfrozen;
 
@@ -89,9 +93,11 @@ public class GameController : MonoBehaviour
         timeCountList.Clear();
         if(guideOn)
         {
+            level_title.SetActive(false);
             isfrozen = true;
         }else
         {
+            level_title.SetActive(true);
             isfrozen = false;
         }
         
@@ -307,5 +313,6 @@ public class GameController : MonoBehaviour
     {
         guide.SetActive(false);
         isfrozen = false;
+        level_title.SetActive(true);
     }
 }
