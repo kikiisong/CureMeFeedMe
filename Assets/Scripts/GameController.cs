@@ -74,6 +74,9 @@ public class GameController : MonoBehaviour
     private Dictionary<FoodType, int> foodMap = new Dictionary<FoodType, int>();
     private Target current_target;
 
+    //
+    public bool guideOn;
+
     void Awake()
     {
         Instance = this;
@@ -84,7 +87,14 @@ public class GameController : MonoBehaviour
     {
         foodMap.Clear();
         timeCountList.Clear();
-        isfrozen = true;
+        if(guideOn)
+        {
+            isfrozen = true;
+        }else
+        {
+            isfrozen = false;
+        }
+        
 
         currentLevelConfig = LevelConfigList[currentLevel];
         current_target= new Target(currentLevelConfig.TargetFoodType, currentLevelConfig.TargetFoodNumber);
@@ -196,7 +206,7 @@ public class GameController : MonoBehaviour
         {
             ResetFoodSpeed(food);
         }
-        TargetText.text = TargetFoodType.ToString() + "!";
+        TargetText.text = CheckTargetFood(FoodType.Suger)? "CANDY!": "TEETH!";
     }
 
     public void ResetFoodSpeed(FoodObject food)
