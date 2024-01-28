@@ -306,6 +306,8 @@ public class GameController : MonoBehaviour
         {
             food.isfrozen = true;
         }
+        Player p = GameObject.Find("player_cat").GetComponent<Player>();
+        p.isfrozen = true;
     }
 
     public Vector3 GetRandomWanderPoint()
