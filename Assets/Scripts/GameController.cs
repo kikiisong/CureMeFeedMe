@@ -68,6 +68,7 @@ public class GameController : MonoBehaviour
 
     //audio
     public AudioClip soundSamples;
+    public AudioClip soundSamples2;
     private AudioSource audioSource;
 
     private LevelConfig currentLevelConfig;
@@ -292,6 +293,7 @@ public class GameController : MonoBehaviour
         if (current_score <= 0)
         {
             freeze();
+            audioSource.PlayOneShot(soundSamples2);
             failure_panel.SetActive(true);
             //SceneManager.LoadScene("Fail_lv1");
         }

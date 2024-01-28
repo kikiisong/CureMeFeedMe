@@ -1567,7 +1567,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8857635050969661810, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 83
       objectReference: {fileID: 0}
     - target: {fileID: 8857635050969661810, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -2808,6 +2808,7 @@ MonoBehaviour:
   king: {fileID: 825144734}
   laugh_bar: {fileID: 1095883279}
   soundSamples: {fileID: 8300000, guid: aeb65d85e4828e647a886ac0907bf072, type: 3}
+  soundSamples2: {fileID: 8300000, guid: ad9a79bdd3d533243ac2311242a677e7, type: 3}
   guideOn: 1
 --- !u!82 &1345279790
 AudioSource:
