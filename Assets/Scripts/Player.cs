@@ -18,74 +18,83 @@ public class Player : MonoBehaviour
     public GameObject targetObject;
     public Vector2 hitDir;
     public GameObject HitIcon;
+
+    //freeze action to avoid conflicted sound effects
+    public bool isfrozen;
     
     // Start is called before the first frame update
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
         HitIcon.SetActive(false);
+        isfrozen = false;
     }
 
     // Update is called once per frame
     void Update()
     {
-        Vector3 ms = Input.mousePosition;
-        ms = Camera.main.ScreenToWorldPoint(ms);//获取鼠标相对位置
-                                                //对象的位置
-        Vector3 pos = this.transform.position;
-        float angle; //计算鼠标位置与对象位置之间的角度
-        Vector2 targetDir = ms - pos;
-        hitDir = targetDir.normalized;
-        angle = Vector2.Angle(targetDir, Vector3.up);
-        if (ms.x > pos.x)
+        if (!isfrozen)
         {
-            angle = -angle;
-        }
-        Arrow.transform.eulerAngles = new Vector3(0, 0, angle);
 
-        if (Input.GetMouseButtonDown(0))
-        {
-            WeaponAnimator.Play("hit");
-            if(targetObject != null)
+
+            Vector3 ms = Input.mousePosition;
+            ms = Camera.main.ScreenToWorldPoint(ms);//获取鼠标相对位置
+                                                    //对象的位置
+            Vector3 pos = this.transform.position;
+            float angle; //计算鼠标位置与对象位置之间的角度
+            Vector2 targetDir = ms - pos;
+            hitDir = targetDir.normalized;
+            angle = Vector2.Angle(targetDir, Vector3.up);
+            if (ms.x > pos.x)
             {
-                StartCoroutine(HitCoroutine());
-                PlayRandomSound(soundSamples2);
-                var foodObj = targetObject.GetComponent<FoodObject>();
-                if(foodObj != null)
+                angle = -angle;
+            }
+            Arrow.transform.eulerAngles = new Vector3(0, 0, angle);
+
+            if (Input.GetMouseButtonDown(0))
+            {
+                WeaponAnimator.Play("hit");
+                if (targetObject != null)
                 {
-                    foodObj.isHitted = true;
-                    foodObj.ResetHitSpeed();
-                    foodObj.movingDir = hitDir;
+                    StartCoroutine(HitCoroutine());
+                    PlayRandomSound(soundSamples2);
+                    var foodObj = targetObject.GetComponent<FoodObject>();
+                    if (foodObj != null)
+                    {
+                        foodObj.isHitted = true;
+                        foodObj.ResetHitSpeed();
+                        foodObj.movingDir = hitDir;
+                    }
+                    GameController.Instance.Shake();
                 }
-                GameController.Instance.Shake();
+                else
+                {
+                    PlayRandomSound(soundSamples1);
+                }
+            }
+
+
+            var h = Input.GetAxis("Horizontal");
+            var v = Input.GetAxis("Vertical");
+            this.transform.Translate(new Vector3(h, v, 0) * speed * Time.deltaTime);
+
+            if (h == 0 && v == 0)
+            {
+                PlayerAnimator.Play("idle");
             }
             else
             {
-                PlayRandomSound(soundSamples1);
+                PlayerAnimator.Play("run");
             }
-        }
 
-
-        var h = Input.GetAxis("Horizontal");
-        var v = Input.GetAxis("Vertical");
-        this.transform.Translate(new Vector3(h, v, 0) * speed * Time.deltaTime);
-
-        if(h == 0 && v == 0)
-        {
-            PlayerAnimator.Play("idle");
-        }
-        else
-        {
-            PlayerAnimator.Play("run");
-        }
-
-        if(h < 0)
-        {
-            PlayerAnimator.transform.localScale = Vector3.one;
-        }
-        else if (h > 0)
-        {
-            PlayerAnimator.transform.localScale = new Vector3(-1, 1, 1);
+            if (h < 0)
+            {
+                PlayerAnimator.transform.localScale = Vector3.one;
+            }
+            else if (h > 0)
+            {
+                PlayerAnimator.transform.localScale = new Vector3(-1, 1, 1);
+            }
         }
     }
 

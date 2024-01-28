@@ -207,8 +207,9 @@ public class GameController : MonoBehaviour
         }
         else
         {
-            king.SetBadToothNumber(currentLevelConfig.TargetFoodNumber);
-            return new Target(FoodType.Teeth, Random.Range(min_teeth_fall,max_teeth_fall+1));
+            var number = Random.Range(min_teeth_fall, max_teeth_fall + 1);
+            king.SetBadToothNumber(number);
+            return new Target(FoodType.Teeth, number);
         }
     }
 
@@ -305,6 +306,8 @@ public class GameController : MonoBehaviour
         {
             food.isfrozen = true;
         }
+        Player p = GameObject.Find("player_cat").GetComponent<Player>();
+        p.isfrozen = true;
     }
 
     public Vector3 GetRandomWanderPoint()
