@@ -17,11 +17,13 @@ public class Player : MonoBehaviour
     //for hitting
     public GameObject targetObject;
     public Vector2 hitDir;
+    public GameObject HitIcon;
     
     // Start is called before the first frame update
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
+        HitIcon.SetActive(false);
     }
 
     // Update is called once per frame
@@ -46,6 +48,7 @@ public class Player : MonoBehaviour
             WeaponAnimator.Play("hit");
             if(targetObject != null)
             {
+                StartCoroutine(HitCoroutine());
                 PlayRandomSound(soundSamples2);
                 targetObject.GetComponent<FoodObject>().isHitted = true;
                 targetObject.GetComponent<FoodObject>().movingDir = hitDir;
@@ -149,5 +152,13 @@ public class Player : MonoBehaviour
             int randomIndex = Random.Range(0, audioClips.Length);
             audioSource.PlayOneShot(audioClips[randomIndex]);
         }
+    }
+
+    IEnumerator HitCoroutine()
+    {
+        HitIcon.SetActive(true);
+        
+        yield return new WaitForSeconds(0.5f);
+        HitIcon.SetActive(false);
     }
 }

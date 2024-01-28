@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.SocialPlatforms.Impl;
@@ -49,6 +50,9 @@ public class GameController : MonoBehaviour
     public GameObject success_panel;
     public GameObject failure_panel;
 
+    //level title
+    public GameObject level_title;
+
     //freeze (result display & effect)
     public bool isfrozen;
 
@@ -74,6 +78,9 @@ public class GameController : MonoBehaviour
     private Dictionary<FoodType, int> foodMap = new Dictionary<FoodType, int>();
     private Target current_target;
 
+    //
+    public bool guideOn;
+
     void Awake()
     {
         Instance = this;
@@ -84,7 +91,16 @@ public class GameController : MonoBehaviour
     {
         foodMap.Clear();
         timeCountList.Clear();
-        isfrozen = false;
+        if(guideOn)
+        {
+            level_title.SetActive(false);
+            isfrozen = true;
+        }else
+        {
+            level_title.SetActive(true);
+            isfrozen = false;
+        }
+        
 
         currentLevelConfig = LevelConfigList[currentLevel];
         current_target= new Target(currentLevelConfig.TargetFoodType, currentLevelConfig.TargetFoodNumber);
@@ -196,7 +212,7 @@ public class GameController : MonoBehaviour
         {
             ResetFoodSpeed(food);
         }
-        TargetText.text = TargetFoodType.ToString() + "!";
+        TargetText.text = CheckTargetFood(FoodType.Suger)? "CANDY!": "TEETH!";
     }
 
     public void ResetFoodSpeed(FoodObject food)
@@ -290,5 +306,13 @@ public class GameController : MonoBehaviour
         if (type == TargetFoodType) return true;
         if (type == FoodType.GoldenTeeth && TargetFoodType == FoodType.Teeth) return true;
         return false;
+    }
+
+    //to close guide
+    public void closeGuide(GameObject guide)
+    {
+        guide.SetActive(false);
+        isfrozen = false;
+        level_title.SetActive(true);
     }
 }
