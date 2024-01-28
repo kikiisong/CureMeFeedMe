@@ -42,6 +42,7 @@ public class GameController : MonoBehaviour
     public int num_sweets_to_teeth_fall = 5;
     public int num_sweets_subsequent_teeth_fall = 3;
     public bool IsBounceOpen = false;
+    public float Deceleration = 1;
 
     //scorekeeping
     public int current_score;
@@ -61,6 +62,10 @@ public class GameController : MonoBehaviour
 
     //laugh bar
     public LaughBar laugh_bar;
+
+    //audio
+    public AudioClip soundSamples;
+    private AudioSource audioSource;
 
     private LevelConfig currentLevelConfig;
     public FoodType TargetFoodType
@@ -89,6 +94,7 @@ public class GameController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        audioSource = GetComponent<AudioSource>();
         foodMap.Clear();
         timeCountList.Clear();
         if(guideOn)
@@ -265,6 +271,7 @@ public class GameController : MonoBehaviour
         if(current_score >= currentLevelConfig.TotalScore)
         {
             freeze();
+            audioSource.PlayOneShot(soundSamples);
             success_panel.SetActive(true);
         }
             //SceneManager.LoadScene("Success_lv1");
