@@ -2788,10 +2788,10 @@ MonoBehaviour:
   CameraCtrl: {fileID: 1955640274}
   KingShakeEffect: {fileID: 4219445931588088241}
   BubbleShakeEffect: {fileID: 835465596}
-  ShakeTime: 0.04
+  ShakeTime: 0.02
   TargetText: {fileID: 1228218006}
   LevelConfigList:
-  - {fileID: 11400000, guid: 2e8380b20a44bf2498d030f7b59fcd23, type: 2}
+  - {fileID: 11400000, guid: 9a06534bfed637c4f9233374c1300760, type: 2}
   FoodAssetList:
   - Type: 0
     Sp: {fileID: 21300000, guid: c7072058971502c4693fb45afb848e22, type: 3}
@@ -2806,7 +2806,7 @@ MonoBehaviour:
   min_teeth_fall: 1
   num_sweets_to_teeth_fall: 5
   num_sweets_subsequent_teeth_fall: 3
-  IsBounceOpen: 0
+  IsBounceOpen: 1
   Deceleration: 1
   current_score: 0
   success_panel: {fileID: 1356758771}
@@ -3507,7 +3507,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2017567659
 Transform:
   m_ObjectHideFlags: 0

@@ -141,7 +141,7 @@ MonoBehaviour:
   moveSpeed: 3
   hittedAnimationName: chef_rotate
   moveAnimationName: chef_walking
-  sonicAttackPushDistance: 8
+  sonicAttackPushDistance: 6
 --- !u!58 &8774418165091577376
 CircleCollider2D:
   m_ObjectHideFlags: 0

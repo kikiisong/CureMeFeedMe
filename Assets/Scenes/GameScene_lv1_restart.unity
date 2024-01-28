@@ -1567,7 +1567,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8857635050969661810, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 83
       objectReference: {fileID: 0}
     - target: {fileID: 8857635050969661810, guid: f5997ebbc00995c4790c33fb1f578231, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -2780,7 +2780,7 @@ MonoBehaviour:
   CameraCtrl: {fileID: 1955640274}
   KingShakeEffect: {fileID: 4219445931588088241}
   BubbleShakeEffect: {fileID: 835465596}
-  ShakeTime: 0.04
+  ShakeTime: 0.02
   TargetText: {fileID: 1228218006}
   LevelConfigList:
   - {fileID: 11400000, guid: 2e8380b20a44bf2498d030f7b59fcd23, type: 2}
@@ -2799,7 +2799,7 @@ MonoBehaviour:
   num_sweets_to_teeth_fall: 5
   num_sweets_subsequent_teeth_fall: 3
   IsBounceOpen: 0
-  Deceleration: 1
+  Deceleration: 0
   current_score: 0
   success_panel: {fileID: 1356758771}
   failure_panel: {fileID: 1555274479}
