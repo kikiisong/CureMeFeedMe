@@ -63,6 +63,10 @@ public class GameController : MonoBehaviour
     //laugh bar
     public LaughBar laugh_bar;
 
+    //audio
+    public AudioClip soundSamples;
+    private AudioSource audioSource;
+
     private LevelConfig currentLevelConfig;
     public FoodType TargetFoodType
     {
@@ -90,6 +94,7 @@ public class GameController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        audioSource = GetComponent<AudioSource>();
         foodMap.Clear();
         timeCountList.Clear();
         if(guideOn)
@@ -269,6 +274,7 @@ public class GameController : MonoBehaviour
         if(current_score >= currentLevelConfig.TotalScore)
         {
             freeze();
+            audioSource.PlayOneShot(soundSamples);
             success_panel.SetActive(true);
         }
             //SceneManager.LoadScene("Success_lv1");

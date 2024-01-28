@@ -601,7 +601,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1694733813}
-  - component: {fileID: 1694733812}
+  - component: {fileID: 1694733814}
   m_Layer: 0
   m_Name: MenuController
   m_TagString: Untagged
@@ -609,18 +609,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1694733812
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1694733811}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c21463a899f9cb842b8f7811ff0a7abf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &1694733813
 Transform:
   m_ObjectHideFlags: 0
@@ -636,6 +624,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1694733814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1694733811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8ff2a3bfe6240040b5fcfd0bd52414b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &22619721892102349 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 22619722008043000, guid: 71781e705e22a8d4fad064d419271295, type: 3}

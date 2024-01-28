@@ -29,7 +29,15 @@ public class DialogController : MonoBehaviour
             }
             else
             {
-                SceneManager.LoadScene("GameScene_lv1");
+                string scene_name = SceneManager.GetActiveScene().name;
+                if (scene_name.Equals("DialogIntro"))
+                {
+                    SceneManager.LoadScene("GameScene_lv1");
+                }else if (scene_name.Equals("DialogIntro_2"))
+                {
+                    SceneManager.LoadScene("GameScene_lv3");
+                }
+
             }
         }
     }
